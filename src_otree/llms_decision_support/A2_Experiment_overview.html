@@ -1,0 +1,190 @@
+{{ extends "llms_decision_support/Page.html" }}
+{{ block title }}
+Structure of the Experiment
+{{ endblock }}
+
+{{ block content }}
+<style>
+    body {
+        background-color: #f4f4f4;
+    }
+
+    p {
+        text-align: justify;
+    }
+
+    .fs-container {
+        margin-top: 20px;
+        padding: 15px;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+
+    .action-btns {
+        margin-top: 15px;
+    }
+
+    .action-btns .btn {
+        margin-right: 10px;
+    }
+</style>
+<p>
+    Please note: Do <strong>not reload</strong> and do <strong>not use the 'Back' button</strong> on any page of the
+    experiment (as this might delete your input on the page).
+</p>
+<p style="margin-top: 0px;">
+    Here is an overview of the experiment:
+<ul style="margin-top: 0px;">
+    <li>Instructions and quiz questions</li>
+    <li><strong>Part 1</strong> Decision making</li>
+    <li><strong>Part 2</strong> Decision making</li>
+    <li>Post-experiment questions</li>
+</ul>
+</p>
+<p style="margin-top: 0px;">
+    Carefully read the instructions on the following pages.
+    Each page will include <strong>questions</strong> to <strong>test your understanding</strong>.
+</p>
+{{ if C.EXPERIMENT_MODE == "online" }}
+<div class="fs-container" style="margin-top: 20px;">
+    <p>
+        <strong>Important setting requirements:</strong><br>
+        To ensure that all experiment content is displayed correctly, it is important that you complete
+        the experiment in <strong>Full Screen</strong> mode.<br>
+        Make sure that <strong>no task or url bar is visible</strong> on your screen and you are only seeing the
+        experiment content.<br>
+        Doing this will provide you with the as-designed experience and fosters research integrity.
+    </p>
+
+    <input type="hidden" name="fullscreen_status" id="fullscreen_status" value="unconfirmed">
+
+    <div id="fs-error" style="display: none; color: #d9534f; margin-top: 15px; font-weight: bold;">
+        We detected that you are not yet in full screen mode. Please also disconnect any seconday displays (e.g.,
+        external monitors) or docking stations, if applicable, and try again.
+    </div>
+
+    <div id="fs-manual">
+        <p style="color: red;">Please enter full screen mode <strong>manually</strong> so it remains active throughout
+            the entire
+            experiment:
+        </p>
+        <div id="os-instructions"
+            style="background:#eee; padding:10px; border-radius:4px; margin-top:10px; margin-bottom:10px;"></div>
+        <div class="action-btns">
+            <button type="button" class="btn btn-primary" id="btn-check-fs">Check Full Screen & Continue</button>
+            <button type="button" class="btn btn-secondary" id="btn-fs-help">I'm having trouble</button>
+        </div>
+    </div>
+
+    <div id="fs-contact" style="display: none;">
+        <p>Since full screen is required, please try again. If the problem persists, you can <strong>check online how to
+                enable</strong>
+            Full Screen mode (search for "how to enable full screen mode" + your browser + your operating system).
+        </p>
+        <div style="margin-top: 15px; background: #eee; padding: 12px; border-radius: 4px; line-height: 1.5;">
+            <strong>Instructions:</strong> Use <strong>F11</strong> (or Fn + F11) on Windows or <strong>Command +
+                Control + F</strong> (or click the green maximize button on your browser window) on Mac to enable full
+            screen.<br>
+            If the URL/tool bar does not disappear:
+            <ul style="margin-top: 8px; margin-bottom: 0; padding-left: 20px;">
+                <li><strong>Chrome/Edge:</strong> Command + Shift + F</li>
+                <li><strong>Firefox:</strong> Right click on URL/tool bar > Uncheck "Always Show Toolbar in Full Screen"
+                </li>
+                <li><strong>Safari:</strong> View menu > "Hide Toolbar"</li>
+            </ul>
+        </div>
+        <div class="action-btns">
+            <button type="button" class="btn btn-danger" id="btn-check-fs-again">Check Full Screen Again</button>
+        </div>
+    </div>
+</div>
+
+<div id="next-container" style="display: none; margin-top: 20px;">
+    <p>Ready to begin!</p>
+    {{ next_button }}
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const fsManual = document.getElementById("fs-manual");
+        const fsContact = document.getElementById("fs-contact");
+        const nextContainer = document.getElementById("next-container");
+        const fsStatusInput = document.getElementById("fullscreen_status");
+
+        const btnCheckFs = document.getElementById("btn-check-fs");
+        const btnFsHelp = document.getElementById("btn-fs-help");
+        const fsError = document.getElementById("fs-error");
+
+        function finishFlow(status) {
+            fsStatusInput.value = status;
+            if (fsError) fsError.style.display = "none";
+            if (fsManual) fsManual.style.display = "none";
+            if (fsContact) fsContact.style.display = "none";
+            if (nextContainer) nextContainer.style.display = "block";
+        }
+
+        if (fsManual) {
+            const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+            const osInst = document.getElementById("os-instructions");
+            if (osInst) {
+                if (isMac) {
+                    osInst.innerHTML = "<strong>Mac:</strong> Use <strong>Command + Control + F</strong> (or click the green maximize button on your browser window) to enable full screen.<br>" +
+                        "If the URL/toolbar does not disappear:" +
+                        "<ul style=\"margin-top: 8px; margin-bottom: 0; padding-left: 20px;\">" +
+                        "<li><strong>Chrome/Edge:</strong> Command + Shift + F</li>" +
+                        "<li><strong>Firefox:</strong> Right click on URL/tool bar > Uncheck \"Always Show Toolbar in Full Screen\"</li>" +
+                        "<li><strong>Safari:</strong> View menu > \"Hide Toolbar\"</li>" +
+                        "</ul>";
+                } else {
+                    osInst.innerHTML = "<strong>Windows:</strong> Use <strong>F11</strong> (or <strong>Fn + F11</strong>) to enable full screen and let the URL/tool bar disappear.";
+                }
+            }
+
+            const btnCheckFsAgain = document.getElementById("btn-check-fs-again");
+
+            function performFsCheck() {
+                const heightDiff = Math.abs(window.innerHeight - screen.height);
+                const availHeightDiff = Math.abs(window.innerHeight - screen.availHeight);
+                const widthDiff = Math.abs(window.innerWidth - screen.width);
+                const availWidthDiff = Math.abs(window.innerWidth - screen.availWidth);
+
+                const isFs = (Math.min(heightDiff, availHeightDiff) < 40) && (Math.min(widthDiff, availWidthDiff) < 20);
+
+                if (isFs || document.fullscreenElement != null) {
+                    fsError.style.display = "none";
+                    finishFlow("confirmed_technical");
+                } else {
+                    const debugInfo = `
+                            <br><br><span style="font-size: 0.85em; font-weight: normal; color: #333;">
+                            <strong>Full screen info:</strong><br>
+                            window.innerHeight: ${window.innerHeight} | screen.height: ${screen.height}<br>
+                            window.innerWidth: ${window.innerWidth} | screen.width: ${screen.width}
+                            </span>
+                        `;
+                    fsError.innerHTML = `We detected that you are not yet in full screen mode. Please disconnect any seconday displays (e.g., external monitors) or docking stations, if applicable, and try again. ${debugInfo}`;
+                    fsError.style.display = "block";
+
+                }
+            }
+
+            btnCheckFs.addEventListener("click", performFsCheck);
+            if (btnCheckFsAgain) {
+                btnCheckFsAgain.addEventListener("click", performFsCheck);
+            }
+
+            btnFsHelp.addEventListener("click", function () {
+                fsError.style.display = "none";
+                fsManual.style.display = "none";
+                fsContact.style.display = "block";
+            });
+        }
+    });
+</script>
+
+{{ else }}
+<input type="hidden" name="fullscreen_status" value="not_applicable_in_person">
+{{ next_button }}
+{{ endif }}
+
+{{ endblock }}

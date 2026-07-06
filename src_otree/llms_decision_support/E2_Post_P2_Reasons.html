@@ -1,0 +1,168 @@
+{{ extends "llms_decision_support/Page.html" }}
+{{ block title }}
+Post-decision questions (Part 2)
+{{ endblock }}
+
+{{ block content }}
+<div class="prevent-copy">
+    <style>
+        body {
+            background-color: #f4f4f4;
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .element {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .other-field {
+            margin-top: 10px;
+            display: none;
+            padding-left: 20px;
+            border-left: 3px solid #eee;
+        }
+
+        .rating-row {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        h3 {
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #007bff;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+    </style>
+
+    <div class="main-container">
+        <div class="element">
+            <p>Since your decisions in Part 1 and Part 2 differ, we would like to understand your reasoning better.
+                Please
+                answer the following questions.</p>
+        </div>
+
+        {% if order == "risk_first" %}
+        {# RISK BLOCK #}
+        <div class="element" id="risk-block">
+            <h3>Risk in Decision-Making</h3>
+
+            {{ formfield "switch_reason_risk" }}
+
+            <div id="switch_reason_risk_other_container" class="other-field">
+                {{ formfield "switch_reason_risk_other" label="Please describe the 'Other' reason for risk:" }}
+            </div>
+
+            <div class="rating-row">
+                {{ formfield "influence_risk_p1" }}
+            </div>
+            <div class="rating-row">
+                {{ formfield "influence_risk_p2" }}
+            </div>
+        </div>
+
+        {# PROFIT BLOCK #}
+        <div class="element" id="profit-block">
+            <h3>Profit in Decision-Making</h3>
+
+            {{ formfield "switch_reason_profit" }}
+
+            <div id="switch_reason_profit_other_container" class="other-field">
+                {{ formfield "switch_reason_profit_other" label="Please describe the 'Other' reason for profit:" }}
+            </div>
+
+            <div class="rating-row">
+                {{ formfield "influence_profit_p1" }}
+            </div>
+            <div class="rating-row">
+                {{ formfield "influence_profit_p2" }}
+            </div>
+        </div>
+        {% else %}
+        {# PROFIT BLOCK #}
+        <div class="element" id="profit-block">
+            <h3>Profit in Decision-Making</h3>
+
+            {{ formfield "switch_reason_profit" }}
+
+            <div id="switch_reason_profit_other_container" class="other-field">
+                {{ formfield "switch_reason_profit_other" label="Please describe the 'Other' reason for profit:" }}
+            </div>
+
+            <div class="rating-row">
+                {{ formfield "influence_profit_p1" }}
+            </div>
+            <div class="rating-row">
+                {{ formfield "influence_profit_p2" }}
+            </div>
+        </div>
+
+        {# RISK BLOCK #}
+        <div class="element" id="risk-block">
+            <h3>Risk in Decision-Making</h3>
+
+            {{ formfield "switch_reason_risk" }}
+
+            <div id="switch_reason_risk_other_container" class="other-field">
+                {{ formfield "switch_reason_risk_other" label="Please describe the 'Other' reason for risk:" }}
+            </div>
+
+            <div class="rating-row">
+                {{ formfield "influence_risk_p1" }}
+            </div>
+            <div class="rating-row">
+                {{ formfield "influence_risk_p2" }}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div style="text-align: left; margin-top: 20px;">
+        {{ next_button }}
+    </div>
+
+    <script>
+        function setupOtherToggle(fieldName, otherContainerId, otherOptionValue) {
+            const inputs = document.getElementsByName(fieldName);
+            const otherContainer = document.getElementById(otherContainerId);
+
+            function updateVisibility() {
+                let isOtherSelected = false;
+                for (const input of inputs) {
+                    if (input.checked && input.value === otherOptionValue) {
+                        isOtherSelected = true;
+                        break;
+                    }
+                }
+                otherContainer.style.display = isOtherSelected ? 'block' : 'none';
+            }
+
+            for (const input of inputs) {
+                input.addEventListener('change', updateVisibility);
+            }
+
+            // Initial check
+            updateVisibility();
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Option 4 is "Other" for both risk and profit
+            setupOtherToggle('switch_reason_risk', 'switch_reason_risk_other_container', '4');
+            setupOtherToggle('switch_reason_profit', 'switch_reason_profit_other_container', '4');
+        });
+    </script>
+</div>
+{{ endblock }}

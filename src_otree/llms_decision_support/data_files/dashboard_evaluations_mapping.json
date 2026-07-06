@@ -1,0 +1,1298 @@
+{
+    "____________________": {
+        "None": {
+            "profit": 2210,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2210,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 2210,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2210,
+            "probability": 0.024
+        }
+    },
+    "________________R2-l": {
+        "None": {
+            "profit": 1710,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 1710,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 1710,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1710,
+            "probability": 0.024
+        }
+    },
+    "________________R2-h": {
+        "None": {
+            "profit": 1510,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 1510,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 1510,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1510,
+            "probability": 0.024
+        }
+    },
+    "___________R1-l_____": {
+        "None": {
+            "profit": 1810,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 1810,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 1810,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1810,
+            "probability": 0.024
+        }
+    },
+    "___________R1-l_R2-l": {
+        "None": {
+            "profit": 1310,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 1310,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 1310,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1310,
+            "probability": 0.024
+        }
+    },
+    "___________R1-l_R2-h": {
+        "None": {
+            "profit": 1110,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 1110,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 1110,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1110,
+            "probability": 0.024
+        }
+    },
+    "___________R1-h_____": {
+        "None": {
+            "profit": 1610,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 1610,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 1610,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1610,
+            "probability": 0.024
+        }
+    },
+    "___________R1-h_R2-l": {
+        "None": {
+            "profit": 1110,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 1110,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 1110,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1110,
+            "probability": 0.024
+        }
+    },
+    "___________R1-h_R2-h": {
+        "None": {
+            "profit": 910,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 910,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 910,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 910,
+            "probability": 0.024
+        }
+    },
+    "______S3____________": {
+        "None": {
+            "profit": 1460,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 1460,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 1460,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1460,
+            "probability": 0.024
+        }
+    },
+    "______S3________R2-l": {
+        "None": {
+            "profit": 2875,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2875,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 2875,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2875,
+            "probability": 0.024
+        }
+    },
+    "______S3________R2-h": {
+        "None": {
+            "profit": 3700,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 3700,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 3700,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 3700,
+            "probability": 0.024
+        }
+    },
+    "______S3___R1-l_____": {
+        "None": {
+            "profit": 3550,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 3550,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 1060,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1060,
+            "probability": 0.024
+        }
+    },
+    "______S3___R1-l_R2-l": {
+        "None": {
+            "profit": 4175,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 4175,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 2475,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2475,
+            "probability": 0.024
+        }
+    },
+    "______S3___R1-l_R2-h": {
+        "None": {
+            "profit": 3975,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 3975,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 3300,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 3300,
+            "probability": 0.024
+        }
+    },
+    "______S3___R1-h_____": {
+        "None": {
+            "profit": 4630,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 4630,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 860,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 860,
+            "probability": 0.024
+        }
+    },
+    "______S3___R1-h_R2-l": {
+        "None": {
+            "profit": 4130,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 4130,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 2275,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2275,
+            "probability": 0.024
+        }
+    },
+    "______S3___R1-h_R2-h": {
+        "None": {
+            "profit": 3930,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 3930,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 3100,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 3100,
+            "probability": 0.024
+        }
+    },
+    "___S2_______________": {
+        "None": {
+            "profit": 1610,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 1610,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 1610,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1610,
+            "probability": 0.024
+        }
+    },
+    "___S2___________R2-l": {
+        "None": {
+            "profit": 3050,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 3050,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 3050,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 3050,
+            "probability": 0.024
+        }
+    },
+    "___S2___________R2-h": {
+        "None": {
+            "profit": 2850,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2850,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 2850,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2850,
+            "probability": 0.024
+        }
+    },
+    "___S2______R1-l_____": {
+        "None": {
+            "profit": 2840,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2840,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 1210,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1210,
+            "probability": 0.024
+        }
+    },
+    "___S2______R1-l_R2-l": {
+        "None": {
+            "profit": 2650,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2650,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 2650,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2650,
+            "probability": 0.024
+        }
+    },
+    "___S2______R1-l_R2-h": {
+        "None": {
+            "profit": 2450,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2450,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 2450,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2450,
+            "probability": 0.024
+        }
+    },
+    "___S2______R1-h_____": {
+        "None": {
+            "profit": 2640,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2640,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 1010,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1010,
+            "probability": 0.024
+        }
+    },
+    "___S2______R1-h_R2-l": {
+        "None": {
+            "profit": 2450,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2450,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 2450,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2450,
+            "probability": 0.024
+        }
+    },
+    "___S2______R1-h_R2-h": {
+        "None": {
+            "profit": 2250,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2250,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 2250,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2250,
+            "probability": 0.024
+        }
+    },
+    "___S2_S3____________": {
+        "None": {
+            "profit": 860,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 860,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 860,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 860,
+            "probability": 0.024
+        }
+    },
+    "___S2_S3________R2-l": {
+        "None": {
+            "profit": 2675,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2675,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 2675,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2675,
+            "probability": 0.024
+        }
+    },
+    "___S2_S3________R2-h": {
+        "None": {
+            "profit": 3870,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 3870,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 3870,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 3870,
+            "probability": 0.024
+        }
+    },
+    "___S2_S3___R1-l_____": {
+        "None": {
+            "profit": 2950,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2950,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 460,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 460,
+            "probability": 0.024
+        }
+    },
+    "___S2_S3___R1-l_R2-l": {
+        "None": {
+            "profit": 4425,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 4425,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 2275,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2275,
+            "probability": 0.024
+        }
+    },
+    "___S2_S3___R1-l_R2-h": {
+        "None": {
+            "profit": 4225,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 4225,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 3470,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 3470,
+            "probability": 0.024
+        }
+    },
+    "___S2_S3___R1-h_____": {
+        "None": {
+            "profit": 4420,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 4420,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 260,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 260,
+            "probability": 0.024
+        }
+    },
+    "___S2_S3___R1-h_R2-l": {
+        "None": {
+            "profit": 4240,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 4240,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 2075,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2075,
+            "probability": 0.024
+        }
+    },
+    "___S2_S3___R1-h_R2-h": {
+        "None": {
+            "profit": 4040,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 4040,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 3270,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 3270,
+            "probability": 0.024
+        }
+    },
+    "S1__________________": {
+        "None": {
+            "profit": 1960,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 1960,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 1960,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1960,
+            "probability": 0.024
+        }
+    },
+    "S1______________R2-l": {
+        "None": {
+            "profit": 3750,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 1460,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 3750,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1460,
+            "probability": 0.024
+        }
+    },
+    "S1______________R2-h": {
+        "None": {
+            "profit": 5260,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 1260,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 5260,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1260,
+            "probability": 0.024
+        }
+    },
+    "S1_________R1-l_____": {
+        "None": {
+            "profit": 3675,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 1560,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 1560,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1560,
+            "probability": 0.024
+        }
+    },
+    "S1_________R1-l_R2-l": {
+        "None": {
+            "profit": 5125,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 1060,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 3350,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1060,
+            "probability": 0.024
+        }
+    },
+    "S1_________R1-l_R2-h": {
+        "None": {
+            "profit": 4990,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 860,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 4860,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 860,
+            "probability": 0.024
+        }
+    },
+    "S1_________R1-h_____": {
+        "None": {
+            "profit": 4950,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 1360,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 1360,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1360,
+            "probability": 0.024
+        }
+    },
+    "S1_________R1-h_R2-l": {
+        "None": {
+            "profit": 4925,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 860,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 3150,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 860,
+            "probability": 0.024
+        }
+    },
+    "S1_________R1-h_R2-h": {
+        "None": {
+            "profit": 4790,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 660,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 4660,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 660,
+            "probability": 0.024
+        }
+    },
+    "S1____S3____________": {
+        "None": {
+            "profit": 1210,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 1210,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 1210,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1210,
+            "probability": 0.024
+        }
+    },
+    "S1____S3________R2-l": {
+        "None": {
+            "profit": 3000,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2625,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 3000,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2625,
+            "probability": 0.024
+        }
+    },
+    "S1____S3________R2-h": {
+        "None": {
+            "profit": 4510,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 3450,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 4510,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 3450,
+            "probability": 0.024
+        }
+    },
+    "S1____S3___R1-l_____": {
+        "None": {
+            "profit": 3300,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 3300,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 810,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 810,
+            "probability": 0.024
+        }
+    },
+    "S1____S3___R1-l_R2-l": {
+        "None": {
+            "profit": 4690,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 3925,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 2600,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2225,
+            "probability": 0.024
+        }
+    },
+    "S1____S3___R1-l_R2-h": {
+        "None": {
+            "profit": 4490,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 3725,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 4110,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 3050,
+            "probability": 0.024
+        }
+    },
+    "S1____S3___R1-h_____": {
+        "None": {
+            "profit": 4800,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 4380,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 610,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 610,
+            "probability": 0.024
+        }
+    },
+    "S1____S3___R1-h_R2-l": {
+        "None": {
+            "profit": 4490,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 3880,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 2400,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2025,
+            "probability": 0.024
+        }
+    },
+    "S1____S3___R1-h_R2-h": {
+        "None": {
+            "profit": 4290,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 3680,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 3910,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2850,
+            "probability": 0.024
+        }
+    },
+    "S1_S2_______________": {
+        "None": {
+            "profit": 1360,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 1360,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 1360,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1360,
+            "probability": 0.024
+        }
+    },
+    "S1_S2___________R2-l": {
+        "None": {
+            "profit": 3250,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2800,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 3250,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2800,
+            "probability": 0.024
+        }
+    },
+    "S1_S2___________R2-h": {
+        "None": {
+            "profit": 4760,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2600,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 4760,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2600,
+            "probability": 0.024
+        }
+    },
+    "S1_S2______R1-l_____": {
+        "None": {
+            "profit": 3075,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2590,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 960,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 960,
+            "probability": 0.024
+        }
+    },
+    "S1_S2______R1-l_R2-l": {
+        "None": {
+            "profit": 4625,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2400,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 2850,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2400,
+            "probability": 0.024
+        }
+    },
+    "S1_S2______R1-l_R2-h": {
+        "None": {
+            "profit": 4490,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2200,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 4360,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2200,
+            "probability": 0.024
+        }
+    },
+    "S1_S2______R1-h_____": {
+        "None": {
+            "profit": 4350,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2390,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 760,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 760,
+            "probability": 0.024
+        }
+    },
+    "S1_S2______R1-h_R2-l": {
+        "None": {
+            "profit": 4425,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2200,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 2650,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2200,
+            "probability": 0.024
+        }
+    },
+    "S1_S2______R1-h_R2-h": {
+        "None": {
+            "profit": 4290,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2000,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 4160,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2000,
+            "probability": 0.024
+        }
+    },
+    "S1_S2_S3____________": {
+        "None": {
+            "profit": 610,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 610,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 610,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 610,
+            "probability": 0.024
+        }
+    },
+    "S1_S2_S3________R2-l": {
+        "None": {
+            "profit": 2500,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2425,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 2500,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2425,
+            "probability": 0.024
+        }
+    },
+    "S1_S2_S3________R2-h": {
+        "None": {
+            "profit": 4010,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 3620,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 4010,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 3620,
+            "probability": 0.024
+        }
+    },
+    "S1_S2_S3___R1-l_____": {
+        "None": {
+            "profit": 2700,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 2700,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 210,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 210,
+            "probability": 0.024
+        }
+    },
+    "S1_S2_S3___R1-l_R2-l": {
+        "None": {
+            "profit": 4190,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 4175,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 2100,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 2025,
+            "probability": 0.024
+        }
+    },
+    "S1_S2_S3___R1-l_R2-h": {
+        "None": {
+            "profit": 3990,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 3975,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 3610,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 3220,
+            "probability": 0.024
+        }
+    },
+    "S1_S2_S3___R1-h_____": {
+        "None": {
+            "profit": 4200,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 4170,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 10,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 10,
+            "probability": 0.024
+        }
+    },
+    "S1_S2_S3___R1-h_R2-l": {
+        "None": {
+            "profit": 3990,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 3990,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 1900,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 1825,
+            "probability": 0.024
+        }
+    },
+    "S1_S2_S3___R1-h_R2-h": {
+        "None": {
+            "profit": 3790,
+            "probability": 0.613
+        },
+        "supplier1": {
+            "profit": 3790,
+            "probability": 0.285
+        },
+        "roastery1": {
+            "profit": 3410,
+            "probability": 0.078
+        },
+        "supplier1, roastery1": {
+            "profit": 3020,
+            "probability": 0.024
+        }
+    }
+}

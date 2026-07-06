@@ -1,0 +1,38 @@
+{{ extends "llms_decision_support/Page.html" }}
+{{ block title }}
+Introduction
+{{ endblock }}
+
+{{ block content }}
+<style>
+    body {
+        background-color: #f4f4f4;
+    }
+
+    p {
+        text-align: justify;
+    }
+</style>
+<p>
+    Welcome to this experiment.
+    Before you start, please read the following information and decide if you agree to participate.
+</p>
+
+{{ include 'llms_decision_support/includable_templates/informed_consent.html' }}
+
+{{ form.informed_consent}}
+
+<br>
+
+{% if REQUIRE_SUBJECT_ID %}
+<p style="margin-bottom: 10px;">Please provide your unique <strong>Prolific ID</strong>, to later correctly facilitate
+    your payout:</p>
+{{ form.subject_id }}
+{{ formfield_errors 'subject_id' }}
+{% endif %}
+
+<br>
+
+{{ next_button }}
+
+{{ endblock }}

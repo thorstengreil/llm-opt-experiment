@@ -1,0 +1,187 @@
+{{ extends "llms_decision_support/Page.html" }}
+{{ block title }}
+Questions after Part 1
+{{ endblock }}
+
+{{ block content }}
+<div class="prevent-copy">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-hover: #f8f9fa;
+            --border-color: #e9ecef;
+            --table-header-bg: #f8f9fa;
+            --text-muted: #6c757d;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            color: var(--primary-color);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .likert-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-top: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .instruction-text {
+            font-size: 1.15rem;
+            margin-bottom: 2.5rem;
+            color: #444;
+            line-height: 1.6;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 1rem;
+        }
+
+        .likert-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 2.5rem;
+            table-layout: fixed;
+        }
+
+        .likert-table th {
+            background-color: var(--table-header-bg);
+            padding: 20px 5px;
+            text-align: center;
+            vertical-align: top;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.02em;
+            border-bottom: 2px solid var(--border-color);
+            color: var(--text-muted);
+            width: 7%;
+            /* Equal width for Likert columns */
+        }
+
+        .likert-table th:first-child {
+            text-align: left;
+            padding-left: 20px;
+            width: 37%;
+            /* Larger width for the statement column */
+            text-transform: none;
+            font-size: 1rem;
+            color: var(--primary-color);
+        }
+
+        .likert-table td {
+            padding: 18px 10px;
+            text-align: center;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s ease;
+        }
+
+        .likert-table td:first-child {
+            text-align: left;
+            padding-left: 20px;
+            font-weight: 500;
+            font-size: 1.05rem;
+            color: #333;
+        }
+
+        .likert-table tr:hover td {
+            background-color: var(--bg-hover);
+        }
+
+        /* Column shading for better readability */
+        .likert-table td:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.01);
+        }
+
+        /* Radio button enhancements */
+        .likert-table input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #cbd5e0;
+            border-radius: 50%;
+            outline: none;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        .likert-table input[type="radio"]:checked {
+            border-color: var(--accent-color);
+            background-color: var(--accent-color);
+        }
+
+        .likert-table input[type="radio"]:hover {
+            border-color: var(--accent-color);
+            transform: scale(1.1);
+        }
+
+        /* Custom labels for mobile/accessibility hidden from table view */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        @media (max-width: 992px) {
+
+            .likert-table th:not(:first-child),
+            .likert-table td:not(:first-child) {
+                padding: 12px 5px;
+                font-size: 0.75rem;
+            }
+
+            .likert-table th:first-child {
+                width: 35%;
+            }
+        }
+    </style>
+
+    <div class="likert-container">
+        <div class="instruction-text">
+            Please <strong>rate your agreement</strong> with the following <strong>statements</strong>:
+        </div>
+
+        <table class="likert-table">
+            <thead>
+                <tr>
+                    <th>Statement</th>
+                    {% for label in likert_labels %}
+                    <th>{{ label }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for field in form %}
+                {% if field.name != 'browser_meta_events' %}
+                <tr>
+                    <td>{{ field.label }}</td>
+                    {% for choice in field %}
+                    <td>
+                        {{ choice }}
+                        <label class="sr-only">
+                            {{ field.label }} - {{ choice.label }}
+                        </label>
+                    </td>
+                    {% endfor %}
+                </tr>
+                {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {{ next_button }}
+    </div>
+
+</div>
+{{ endblock }}

@@ -1,0 +1,87 @@
+{% extends "otree/Page.html" %}
+{% load otree %}
+
+{% block global_styles %}
+<style>
+    /* Override oTree's default maximum width to use the full screen width */
+    .otree-body {
+        max-width: 100% !important;
+        /* Optional padding so content doesn't touch the exact edges of the window */
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+</style>
+{% endblock %}
+
+{% block app_styles %}
+<style>
+    /* Backup for app-level styles */
+    .otree-body {
+        max-width: 100% !important;
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+</style>
+{% endblock %}
+
+{% block global_scripts %}
+{% if C.ENABLE_BROWSER_MONITOR %}
+{{ include 'llms_decision_support/includable_templates/browser_monitor.html' }}
+{% endif %}
+<script>
+    // Prevent copying and cutting for elements with the 'prevent-copy' class or containing it
+    function handleCopyCut(e) {
+        // 1. Check e.target
+        let target = e.target;
+        if (target && target.nodeType === 3) {
+            target = target.parentNode; // Get element if text node
+        }
+        if (target && typeof target.closest === 'function' && target.closest('.prevent-copy')) {
+            e.preventDefault();
+            return;
+        }
+
+        // 2. Check current selection
+        const selection = window.getSelection();
+        if (selection && selection.rangeCount > 0) {
+            for (let r = 0; r < selection.rangeCount; r++) {
+                const range = selection.getRangeAt(r);
+                let container = range.commonAncestorContainer;
+                if (container && container.nodeType === 3) {
+                    container = container.parentNode;
+                }
+                if (container && typeof container.closest === 'function' && container.closest('.prevent-copy')) {
+                    e.preventDefault();
+                    return;
+                }
+
+                // 3. Check if selection intersects with any prevent-copy element
+                const preventNodes = document.querySelectorAll('.prevent-copy');
+                for (let i = 0; i < preventNodes.length; i++) {
+                    const node = preventNodes[i];
+                    if (range.intersectsNode && range.intersectsNode(node)) {
+                        e.preventDefault();
+                        return;
+                    }
+                    if (selection.containsNode && selection.containsNode(node, true)) {
+                        e.preventDefault();
+                        return;
+                    }
+                }
+            }
+        }
+    }
+
+    document.addEventListener('copy', handleCopyCut);
+    document.addEventListener('cut', handleCopyCut);
+</script>
+<style>
+    /* Prevent selection visually as an extra layer of defense against Cmd+A */
+    .prevent-copy {
+        user-select: none !important;
+        -webkit-user-select: none !important;
+        -moz-user-select: none !important;
+        -ms-user-select: none !important;
+    }
+</style>
+{% endblock %}

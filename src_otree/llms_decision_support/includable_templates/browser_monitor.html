@@ -1,0 +1,374 @@
+<style>
+    /* Full screen overlay */
+    #fs-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.95);
+        color: white;
+        z-index: 9999;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        font-family: Arial, sans-serif;
+    }
+
+    #fs-overlay h2 {
+        color: #ff4d4d;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    #fs-overlay p {
+        font-size: 1.3em;
+        margin-bottom: 20px;
+        max-width: 600px;
+    }
+
+    .btn-re-enable {
+        padding: 12px 30px;
+        font-size: 1.1em;
+        background: #28a745;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: background 0.3s;
+    }
+
+    .btn-re-enable:hover {
+        background: #218838;
+    }
+
+    /* Tab switch overlay */
+    #tab-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(200, 0, 0, 0.95);
+        color: white;
+        z-index: 10000;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        font-family: Arial, sans-serif;
+    }
+
+    #tab-overlay h2 {
+        color: white;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    #tab-overlay p {
+        font-size: 1.3em;
+        margin-bottom: 20px;
+        max-width: 600px;
+    }
+
+    #tab-overlay button {
+        margin-top: 20px;
+        padding: 12px 30px;
+        font-size: 1.1em;
+        cursor: pointer;
+        background: white;
+        color: black;
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+    }
+
+    /* Hide the auto-rendered browser_meta_events form field, if oTree outputs it via {{ formfields }} */
+    #id_browser_meta_events {
+        display: none !important;
+    }
+
+    label[for="id_browser_meta_events"] {
+        display: none !important;
+    }
+
+    .mb-3:has(#id_browser_meta_events) {
+        display: none !important;
+    }
+
+    .form-group:has(#id_browser_meta_events) {
+        display: none !important;
+    }
+
+    .otree-form-field:has(#id_browser_meta_events) {
+        display: none !important;
+    }
+</style>
+
+<div id="fs-overlay">
+    <h2>Full Screen Exited</h2>
+    <p>Please return to full-screen mode to continue the experiment.</p>
+    <p>Press <strong>F11</strong> (Windows/Linux) or <strong>Ctrl+Cmd+F</strong> (Mac) to enter full screen.</p>
+    <button type="button" class="btn-re-enable" onclick="checkFullScreenManually()">I have re-enabled Full
+        Screen</button>
+</div>
+
+<div id="tab-overlay">
+    <h2>Tab/Window Switching Detected</h2>
+    <p>We detected that you switched to another tab or application.</p>
+    <p><strong>Please do not repeat this behavior</strong> to ensure the high quality of the collected dataset.</p>
+    <button type="button" onclick="dismissTabOverlay()">I Understand</button>
+</div>
+
+<script>
+    (function () {
+        // Safe retrieve from sessionStorage
+        let eventsHistory = [];
+        let exceedMarkAdded = false;
+        try {
+            const stored = sessionStorage.getItem('otree_browser_events');
+            if (stored) {
+                eventsHistory = JSON.parse(stored);
+                if (eventsHistory.length > 0 && eventsHistory[eventsHistory.length - 1].event === "limit_exceeded") {
+                    exceedMarkAdded = true;
+                }
+            }
+        } catch (e) {
+            console.error(e);
+        }
+
+        let pageName = "{{ player.participant._current_page_name }}";
+        if (!pageName || pageName === "None") {
+            pageName = "unknown_page";
+        }
+
+        function enforceSizeLimit() {
+            if (JSON.stringify(eventsHistory).length > 19900) {
+                while (eventsHistory.length > 0 && JSON.stringify(eventsHistory).length > 19800) {
+                    eventsHistory.pop();
+                }
+                if (eventsHistory.length === 0 || eventsHistory[eventsHistory.length - 1].event !== "limit_exceeded") {
+                    eventsHistory.push({
+                        timestamp: new Date().toISOString(),
+                        page: pageName,
+                        event: "limit_exceeded",
+                        details: "***BROWSER_EVENT_LOG_EXCEEDS_20000_CHARACTERS_THUS_DELIMITED***"
+                    });
+                }
+                exceedMarkAdded = true;
+                try {
+                    sessionStorage.setItem('otree_browser_events', JSON.stringify(eventsHistory));
+                } catch (e) { }
+            }
+        }
+        enforceSizeLimit();
+
+        const IS_A0 = (pageName === "A0_Idle_before_start");
+        const IS_A1 = (pageName === "A1_Introduction");
+        const IS_A2 = (pageName === "A2_Experiment_overview");
+        const IS_FINAL_PAGE = (pageName === "J_Final_page");
+        const IS_NO_CONSENT = (pageName === "K_No_consent");
+        const SUPPRESS_OVERLAYS = IS_A0 || IS_A1 || IS_A2 || IS_FINAL_PAGE || IS_NO_CONSENT;
+
+        let isSubmitting = false;
+        // Check if we were previously marked as switched away (even across page reloads/suspensions)
+        let switchedAway = sessionStorage.getItem('otree_switched_away') === 'true';
+
+        function logEvent(eventType, details = {}) {
+            if (exceedMarkAdded) return;
+
+            const entry = {
+                timestamp: new Date().toISOString(),
+                page: pageName,
+                event: eventType,
+                ...details
+            };
+            eventsHistory.push(entry);
+
+            if (JSON.stringify(eventsHistory).length > 19900) {
+                eventsHistory.pop(); // remove the entry that pushed us over the limit
+                enforceSizeLimit();
+                updateHiddenInput();
+                return;
+            }
+
+            try {
+                sessionStorage.setItem('otree_browser_events', JSON.stringify(eventsHistory));
+            } catch (e) { }
+            updateHiddenInput();
+        }
+
+        function updateHiddenInput() {
+            let hiddenInput = document.querySelector('input[name="browser_meta_events"]') || document.querySelector('textarea[name="browser_meta_events"]');
+            if (!hiddenInput) {
+                const form = document.getElementById('form');
+                if (form) {
+                    hiddenInput = document.createElement('input');
+                    hiddenInput.type = 'hidden';
+                    hiddenInput.name = 'browser_meta_events';
+                    hiddenInput.id = 'browser_meta_events';
+                    form.appendChild(hiddenInput);
+                }
+            }
+            if (hiddenInput) {
+                hiddenInput.value = JSON.stringify(eventsHistory);
+            }
+        }
+
+        // Initialize input and submit handlers
+        window.addEventListener('DOMContentLoaded', () => {
+            updateHiddenInput();
+            const form = document.getElementById('form');
+            if (form) {
+                form.addEventListener('submit', () => {
+                    isSubmitting = true;
+                    sessionStorage.removeItem('otree_switched_away'); // Clean submit clears state
+                    logEvent('form_submit');
+                    // In case form submission fails validation (so page doesn't unload), reset after a delay
+                    setTimeout(() => {
+                        isSubmitting = false;
+                    }, 1000);
+                });
+            }
+        });
+
+        // 1. Tab Switching (Visibility Change & Blur) and Return Interactions
+        function handleFirstInteraction(e) {
+            if (switchedAway) {
+                switchedAway = false;
+                sessionStorage.removeItem('otree_switched_away');
+
+                logEvent('first_interaction_after_return', {
+                    interactionType: e.type,
+                    targetTagName: e.target ? e.target.tagName : 'unknown'
+                });
+
+                removeInteractionListeners();
+            }
+        }
+
+        function addInteractionListeners() {
+            document.addEventListener('click', handleFirstInteraction, { capture: true, passive: true });
+            document.addEventListener('keydown', handleFirstInteraction, { capture: true, passive: true });
+            document.addEventListener('mousedown', handleFirstInteraction, { capture: true, passive: true });
+            document.addEventListener('touchstart', handleFirstInteraction, { capture: true, passive: true });
+        }
+
+        function removeInteractionListeners() {
+            document.removeEventListener('click', handleFirstInteraction, { capture: true });
+            document.removeEventListener('keydown', handleFirstInteraction, { capture: true });
+            document.removeEventListener('mousedown', handleFirstInteraction, { capture: true });
+            document.removeEventListener('touchstart', handleFirstInteraction, { capture: true });
+        }
+
+        // Initialize listeners if we were already marked as switched away (e.g. page reloaded on return)
+        if (switchedAway) {
+            addInteractionListeners();
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (isSubmitting) return; // Suppress during page unload transition
+
+            logEvent('visibilitychange', { state: document.visibilityState });
+            if (document.visibilityState === 'hidden') {
+                sessionStorage.setItem('otree_switched_away', 'true');
+                switchedAway = true;
+                addInteractionListeners();
+
+                if (!SUPPRESS_OVERLAYS) {
+                    document.getElementById('tab-overlay').style.display = 'flex';
+                }
+            }
+        });
+
+        window.addEventListener('blur', () => {
+            if (isSubmitting) return; // Suppress during page unload transition
+
+            logEvent('blur');
+            sessionStorage.setItem('otree_switched_away', 'true');
+            switchedAway = true;
+            addInteractionListeners();
+
+            if (!SUPPRESS_OVERLAYS) {
+                document.getElementById('tab-overlay').style.display = 'flex';
+            }
+        });
+
+        window.addEventListener('focus', () => {
+            if (isSubmitting) return;
+            logEvent('focus');
+        });
+
+        window.dismissTabOverlay = function () {
+            document.getElementById('tab-overlay').style.display = 'none';
+            logEvent('dismiss_warning_overlay');
+        };
+
+        // 2. Full Screen Exited
+        function isFullScreen() {
+            // Use standard fullscreen API or fallback to window dimensions check
+            const isFullScreenElement = document.fullscreenElement != null || document.webkitFullscreenElement != null || document.mozFullScreenElement != null || document.msFullscreenElement != null;
+            // Safari/Mac exact matching can be tricky due to notch. Use a small tolerance.
+            const isFullScreenDimensions = window.innerHeight >= window.screen.height - 40;
+            return isFullScreenElement || isFullScreenDimensions;
+        }
+
+        function checkFullScreen() {
+            if (SUPPRESS_OVERLAYS) return;
+
+            const isFullScreenMode = isFullScreen();
+            const fsOverlay = document.getElementById('fs-overlay');
+            if (!isFullScreenMode) {
+                fsOverlay.style.display = 'flex';
+            } else {
+                fsOverlay.style.display = 'none';
+            }
+        }
+
+        window.checkFullScreenManually = function () {
+            const isFullScreenMode = isFullScreen();
+            if (!isFullScreenMode) {
+                alert("It looks like you are not in full screen yet. Please try again.");
+            } else {
+                document.getElementById('fs-overlay').style.display = 'none';
+            }
+        };
+
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                if (!SUPPRESS_OVERLAYS) {
+                    logEvent('resize', { windowInnerHeight: window.innerHeight, screenHeight: window.screen.height });
+                    checkFullScreen();
+                }
+            }, 200);
+        });
+
+        // Initial check
+        if (!SUPPRESS_OVERLAYS) {
+            setTimeout(checkFullScreen, 500);
+        }
+
+        // 3. Text Selection & Copy-Pasting
+        document.addEventListener('copy', () => {
+            const text = window.getSelection().toString();
+            logEvent('copy', { text: text });
+        });
+
+        document.addEventListener('cut', () => {
+            const text = window.getSelection().toString();
+            logEvent('cut', { text: text });
+        });
+
+        document.addEventListener('paste', (e) => {
+            let pasteText = (e.clipboardData || window.clipboardData).getData('text');
+            logEvent('paste', { text: pasteText });
+        });
+
+    })();
+</script>

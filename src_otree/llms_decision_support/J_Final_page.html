@@ -1,0 +1,366 @@
+{{ extends "llms_decision_support/Page.html" }}
+{{ block title }}
+<div class="header-container">
+    <h3>
+        Final page
+    </h3>
+</div>
+{{ endblock }}
+
+{{ block content }}
+<style>
+    .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    body {
+        background-color: #f4f4f4;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #1e293b;
+    }
+
+    .final-container {
+        width: 100%;
+        margin: 0px 0;
+    }
+
+    .status-card {
+        background: white;
+        border-radius: 16px;
+        padding: 35px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e2e8f0;
+        margin-bottom: 20px;
+    }
+
+    .status-card h2 {
+        color: #0f172a;
+        font-weight: 700;
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-size: 1.8em;
+        border-bottom: 2px solid #f1f5f9;
+        padding-bottom: 15px;
+    }
+
+    p {
+        line-height: 1.6;
+        margin-bottom: 1.2em;
+        font-size: 1.05em;
+    }
+
+    .highlight-box {
+        background: #f1f5f9;
+        padding: 15px 20px;
+        border-radius: 12px;
+        border-left: 5px solid #3b82f6;
+        margin: 0px 0;
+    }
+
+    .payoff-value {
+        font-size: 1.4em;
+        font-weight: 700;
+        color: #2563eb;
+    }
+
+    .completion-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        border-radius: 16px;
+        padding: 20px 30px;
+        margin-top: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        border: 2px solid #e2e8f0;
+        text-align: left;
+        transition: transform 0.3s ease;
+    }
+
+    .completion-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .completion-card h3 {
+        color: #0f172a;
+        margin-top: 0;
+        font-weight: 700;
+        font-size: 1.6em;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #f1f5f9;
+        padding-bottom: 15px;
+    }
+
+    .importance-note {
+        color: #e11d48;
+        font-weight: 600;
+        font-size: 1.1em;
+        margin-bottom: 10px;
+    }
+
+    .prolific-btn {
+        display: inline-block;
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        color: white !important;
+        padding: 10px 25px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1em;
+        text-decoration: none !important;
+        box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: none;
+    }
+
+    .prolific-btn:hover {
+        background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        transform: scale(1.02);
+    }
+
+    .alternative-container {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .completion-code-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .completion-code-box {
+        display: inline-block;
+        background: #f8fafc;
+        padding: 10px 15px;
+        border-radius: 12px;
+        font-family: 'JetBrains Mono', 'Fira Code', 'Monaco', monospace;
+        font-size: 1em;
+        font-weight: 700;
+        color: #1e293b;
+        border: 2px dashed #cbd5e0;
+        cursor: pointer;
+        position: relative;
+        transition: all 0.2s ease;
+    }
+
+    .completion-code-box:hover {
+        background: #f1f5f9;
+        border-color: #94a3b8;
+    }
+
+    .copy-status {
+        font-size: 0.85em;
+        color: #64748b;
+        font-weight: 500;
+        height: 20px;
+    }
+
+    .policy-note {
+        margin-top: 40px;
+        padding: 20px;
+        border-radius: 12px;
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        color: #92400e;
+    }
+</style>
+
+<div class="final-container">
+    <div class="status-card">
+        <h2>Experiment Results</h2>
+
+        {% if not player.termination_flag %}
+        <div class="cof-info" style="font-size: 0.95em; color: #64748b; margin-bottom: 15px;">
+            <p style="margin-bottom: 5px;">
+                <strong>COF$ {{ payoff_experiment_currency }}</strong> was randomly chosen for your payoff (50:50 chance
+                from your outcomes).
+            </p>
+            <ul style="margin: 0; padding-left: 25px; color: #64748b;">
+                <li>Part 1: COF$ {{ p1_outcome }}</li>
+                <li>Part 2: COF$ {{ p2_outcome }}</li>
+            </ul>
+        </div>
+
+        <p style="margin-bottom: 15px;">
+            This translates to a <strong>payoff</strong> in relation to your <strong>decisions</strong> of <span
+                class="payoff-value">{{ CURRENCY }} {{ payoff_decisions_currency }}</span>
+            <span style="color: #94a3b8; font-size: 0.85em; margin-left: 10px;">(=COF$ {{ payoff_experiment_currency }}
+                &times; {{ COFD_TO_CURRENCY }} {{ CURRENCY }} / COF$)</span>
+        </p>
+
+        <div class="highlight-box">
+            <p style="margin-bottom: 5px;">
+                {% if CURRENCY == "EUR" %}
+                Your <strong>total payoff</strong> is <span class="payoff-value">{{ CURRENCY }} {{ payoff_currency
+                    }}</span>
+                <span style="color: #64748b; font-size: 0.85em; margin-left: 10px;">(rounded up from {{ CURRENCY }} {{
+                    payoff_currency_unrounded }} for easier payout)</span>
+                {% else %}
+                Your <strong>total payoff</strong> is <span class="payoff-value">{{ CURRENCY }} {{ payoff_currency
+                    }}</span>.
+                {% endif %}
+            </p>
+
+            <p style="font-size: 0.85em; color: #64748b; font-style: italic; margin-bottom: 0;">
+                This stems from the base payoff ({{ CURRENCY }} {{ BASE_PAYOFF }}) and your decision-dependent payoff
+                (see above).
+            </p>
+        </div>
+
+        <p style="margin-top: 15px; margin-bottom: 0;">
+            Please note: The <strong>decision-dependent payoff</strong> may be <strong>paid out later
+                than the base payoff</strong> (due to process-related reasons).
+        </p>
+
+        {% else %}
+        <div class="termination-notice"
+            style="background: #fff1f2; border: 1px solid #fecdd3; padding: 15px; border-radius: 12px; margin-bottom: 20px;">
+            <p style="color: #e11d48; font-weight: 600; margin-bottom: 0;">
+                The experiment has been <strong>terminated</strong> since you exceeded the maximum number of tries
+                allowed to correctly answer one set of understanding questions.
+            </p>
+        </div>
+
+        {% if payoff_decisions_currency and payoff_decisions_currency != "0.00" %}
+        <p style="margin-bottom: 15px; font-size: 0.95em; color: #64748b;">
+            However, you earned an additional <strong>{{ CURRENCY }} {{ payoff_decisions_currency }}</strong> from the
+            bonus task.
+            <span style="color: #94a3b8; font-size: 0.85em; margin-left: 10px;">(=BONUS$ {{ payoff_experiment_currency
+                }} / BONUS$ 4,800 &times; {{ CURRENCY }} 3.00)</span>
+        </p>
+
+        <div class="highlight-box">
+            <p style="margin-bottom: 5px;">
+                {% if CURRENCY == "EUR" %}
+                Your <strong>total payoff</strong> is <span class="payoff-value">{{ CURRENCY }} {{ payoff_currency
+                    }}</span>
+                <span style="color: #64748b; font-size: 0.85em; margin-left: 10px;">(rounded up from {{ CURRENCY }} {{
+                    payoff_currency_unrounded }} for easier payout)</span>
+                {% else %}
+                Your <strong>total payoff</strong> is <span class="payoff-value">{{ CURRENCY }} {{ payoff_currency
+                    }}</span>.
+                {% endif %}
+            </p>
+            <p style="font-size: 0.85em; color: #64748b; font-style: italic; margin-bottom: 0;">
+                This stems from correctly answering {{ player.achieved_nr_of_uq_bonuses }} sets of understanding
+                questions ({{ CURRENCY }} {{ payoff_uq_for_failure_currency }}), and your bonus task payoff.
+            </p>
+        </div>
+        {% else %}
+        <div class="highlight-box">
+            <p style="margin-bottom: 5px;">
+                Your <strong>total payoff</strong> is <span class="payoff-value">{{ CURRENCY }} {{ payoff_currency
+                    }}</span>.
+            </p>
+            <p style="font-size: 0.85em; color: #64748b; font-style: italic; margin-bottom: 0;">
+                {% if player.achieved_nr_of_uq_bonuses == 0 %}
+                This stems from a fixed payout ({{ CURRENCY }} {{ C.SCREEN_OUT_NO_UQ_PAGES_COMPL_FEE }}) and from
+                correctly answering {{ player.achieved_nr_of_uq_bonuses }} set(s) of understanding
+                questions ({{ player.achieved_nr_of_uq_bonuses }} &times; {{ CURRENCY }}
+                {{ UQ_PAYOFF_FOR_FAILURE_PER_PAGE }}).
+                {% else %}
+                This stems from correctly answering {{ player.achieved_nr_of_uq_bonuses }} set(s) of understanding
+                questions ({{ player.achieved_nr_of_uq_bonuses }} &times; {{ CURRENCY }} {{
+                UQ_PAYOFF_FOR_FAILURE_PER_PAGE }}).
+
+            <p style="color: red; margin-top: 10px; margin-bottom: 0;">
+                You will receive the outstanding amount via a bonus payment on the Prolific platform.
+            </p>
+            {% endif %}
+            </p>
+
+        </div>
+        {% endif %}
+        {% endif %}
+    </div>
+
+    <div class="completion-card">
+        <h3>Study Completion</h3>
+        <p>
+            <span class="importance-note">Very important for your payment:</span> Please click the button below to
+            mark your study as complete.
+        </p>
+
+        {% if not player.termination_flag %}
+        <div style="margin: 20px 0;">
+            <a href="https://app.prolific.com/submissions/complete?cc=C1ANI8F6" class="prolific-btn">
+                Return to Prolific
+            </a>
+        </div>
+
+        <div class="alternative-container">
+            <p style="font-size: 0.85em; color: #64748b;">
+                Alternatively, if the button does not work, copy and paste this completion code into the platform:
+            </p>
+            <div class="completion-code-wrapper">
+                <div class="completion-code-box" id="completionCode" onclick="copyCode('C1ANI8F6')">
+                    C1ANI8F6
+                </div>
+                <div class="copy-status" id="copyStatus">Click code to copy</div>
+            </div>
+        </div>
+        {% else %}
+        <div style="margin: 20px 0;">
+            <a href="https://app.prolific.com/submissions/complete?cc=C15LGCEQ" class="prolific-btn">
+                Return to Prolific
+            </a>
+        </div>
+
+        <div class="alternative-container">
+            <p style="font-size: 0.85em; color: #64748b;">
+                Alternatively, if the button does not work, copy and paste this completion code into the platform:
+            </p>
+            <div class="completion-code-wrapper">
+                <div class="completion-code-box" id="completionCode" onclick="copyCode('C15LGCEQ')">
+                    C15LGCEQ
+                </div>
+                <div class="copy-status" id="copyStatus">Click code to copy</div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- <div class="policy-note">
+        {% if CURRENCY == "USD" %}
+        <p style="margin-bottom: 0;">
+            <strong>Payment Information:</strong> Due to organizational policies, you will be paid via
+            <strong>electronic gift certificate</strong>. You should receive an email about this within five business
+            days.
+        </p>
+        {% else %}
+        <p style="margin-bottom: 0;">
+            <strong>Payment Information:</strong> Please <strong>remain seated</strong>. The study conductor will
+            provide information on when and how to facilitate the payout process. You will be paid in
+            <strong>cash</strong> upon exiting the experiment.
+        </p>
+        {% endif %} -->
+</div>
+</div>
+
+<script>
+    function copyCode(code) {
+        navigator.clipboard.writeText(code).then(() => {
+            const status = document.getElementById('copyStatus');
+            const box = document.getElementById('completionCode');
+
+            status.innerText = "✓ Code copied to clipboard!";
+            status.style.color = "#059669";
+            box.style.borderColor = "#059669";
+            box.style.background = "#ecfdf5";
+
+            setTimeout(() => {
+                status.innerText = "Click code to copy";
+                status.style.color = "#64748b";
+                box.style.borderColor = "#cbd5e0";
+                box.style.background = "#f8fafc";
+            }, 3000);
+        }).catch(err => {
+            console.error('Failed to copy: ', err);
+        });
+    }
+</script>
+{{ endblock }}

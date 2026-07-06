@@ -1,0 +1,140 @@
+{{ extends "llms_decision_support/Page.html" }}
+{{ block title }}
+Part 1: Outcome
+{{ endblock }}
+
+{{ block content }}
+
+<head>
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            /* Align items to the top */
+        }
+
+        p {
+            text-align: justify;
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .element {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            width: 100%;
+        }
+
+        .highlight-box {
+            background: #f1f5f9;
+            padding: 15px 20px;
+            border-radius: 12px;
+            border-left: 5px solid #3b82f6;
+            margin: 15px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .outcome-value {
+            font-size: 1.25em;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .svg-wrapper {
+            display: grid;
+            justify-items: center;
+            /* horizontal */
+        }
+
+        .svg-wrapper svg {
+            position: static !important;
+            /* cancels absolute/fixed position from svg file */
+            display: block;
+            width: 900px;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+        <div class="element">
+            <p style="margin-bottom: 5px;">
+                This happened regarding <strong>disruptions</strong>:
+            </p>
+            <ul style="margin-bottom: 10px;">
+                {% for key, value in p1_realized_disruptions.items() %}
+                <li>{{ key }}: {% if value %}disruption occurred!{% else %}no disruption{% endif %}</li>
+                {% endfor %}
+            </ul>
+
+            <div class="highlight-box" style="margin-top: 10px;">
+                <p style="margin-bottom: 5px;">
+                    Your decisions led to a realized profit of <span class="outcome-value">COF$ {{ p1_outcome }}</span>.
+                </p>
+            </div>
+
+            <p style="margin-bottom: 10px;">
+                Your supplier and roastery usage <strong>decisions</strong> in Part 1:
+            <ul id="decisions-list" style="margin-bottom: 10px;">
+                {% for key, value in decisions.items() %}
+                <li data-value="{{ value }}"><span>{{ key }}: {{ value }}</span></li>
+                {% endfor %}
+            </ul>
+            </p>
+        </div>
+        <div class="element">
+            <p>
+                <strong>Coffee network</strong> for you to review again if you like:
+            </p>
+
+            <div class="svg-wrapper">
+                {% include "llms_decision_support/part1_problem_setting.svg" %}
+            </div>
+        </div>
+        <div class="element">
+            <p>
+                Please click on the <strong>'Next' button</strong> to view your outcome for Part 2.
+            </p>
+        </div>
+    </div>
+
+    <br>
+
+    {{ next_button }}
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var listItems = document.querySelectorAll('#decisions-list li');
+
+            listItems.forEach(function (item) {
+                var value = item.getAttribute('data-value');
+                var span = item.querySelector('span');
+
+                if (value === "do not activate") {
+                    span.style.color = '#BEBEBE';
+                } else {
+                    span.style.color = 'black';
+                }
+            });
+        });
+    </script>
+</body>
+{{ endblock }}

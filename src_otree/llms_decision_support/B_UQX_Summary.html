@@ -1,0 +1,37 @@
+{{ extends "llms_decision_support/Page.html" }}
+{{ block title }}
+End of Understanding Questions
+{{ endblock }}
+
+{{ block content }}
+<div class="prevent-copy">
+    <style>
+        body {
+            background-color: #f4f4f4;
+        }
+
+        p {
+            text-align: justify;
+        }
+
+        .uq_sucess_msg {
+            color: #02960eaf;
+        }
+    </style>
+
+    <br>
+    <p>
+        You have <strong>successfully</strong> completed the understanding questions.
+    </p>
+
+    <p>
+        Please click on the <strong>'Next' button</strong> once you are ready to continue to <strong>Part 1</strong> of
+        the experiment.
+    </p>
+
+    <br>
+
+    {{ next_button }}
+
+</div>
+{{ endblock }}

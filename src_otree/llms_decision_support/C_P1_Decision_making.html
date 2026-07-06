@@ -1,0 +1,1260 @@
+{{ extends "llms_decision_support/Page.html" }}
+{{ block title }}
+<div class="header-container">
+    <h3>
+        Part 1: Decide which suppliers and roasteries to use
+    </h3>
+    <button type="button" class="instructions-button" onclick="openInstructionsPopup()">Instructions</button>
+</div>
+{{ endblock }}
+
+{{ block content }}
+<style>
+    .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    body {
+        height: 100vh;
+        margin: 0;
+        background-color: #f4f4f4;
+        box-sizing: border-box;
+        font-size: 13px;
+    }
+
+    p {
+        text-align: justify;
+    }
+
+    .main-container {
+        display: grid;
+        grid-template-columns: 65fr 35fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 20px;
+        width: 100%;
+        position: relative;
+    }
+
+    .main-container.with-chat {
+        grid-template-areas:
+            "item1 item3"
+            "item1 item4";
+    }
+
+    .main-container.no-chat {
+        grid-template-areas:
+            "item1 item3";
+        grid-template-rows: auto;
+    }
+
+    .main-container.no-chat .item3 {
+        align-self: start;
+    }
+
+    .item1 {
+        grid-area: item1;
+    }
+
+    .item2 {
+        grid-area: item2;
+    }
+
+    .item3 {
+        grid-area: item3;
+    }
+
+    .item4 {
+        grid-area: item4;
+    }
+
+    .element-wrapper {
+        display: flex;
+        flex-direction: column;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        padding: 20px;
+        box-sizing: border-box;
+        width: 100%;
+    }
+
+    .network {
+        display: flex;
+        justify-content: space-between;
+        padding: 0px;
+        align-items: flex-start;
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+
+    .column {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .node {
+        width: 95px;
+        margin: 4px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        cursor: pointer;
+        user-select: none;
+        text-align: center;
+    }
+
+    .node.active-supplier {
+        background-color: #b4e5a2;
+        border-color: #b4e5a2;
+    }
+
+    .node.active-mode1 {
+        background-color: #c1e5f5;
+        border-color: #c1e5f5;
+    }
+
+    .node.active-mode2 {
+        background-color: #5ab9e4;
+        border-color: #5ab9e4;
+    }
+
+    .node.connected {
+        background-color: lightgrey;
+    }
+
+    svg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    line {
+        stroke: #a0a2a3;
+        stroke-width: 1.0;
+        marker-end: url(#arrow);
+    }
+
+    #customers .node {
+        cursor: default;
+    }
+
+    .chat-container {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(226, 251, 1, 0.5);
+        background-color: #fff;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .chat-window {
+        flex: 1;
+        min-height: 0;
+        padding: 20px;
+        overflow-y: auto;
+        border-bottom: 1px solid #ddd;
+        word-wrap: break-word;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .chat-input {
+        display: flex;
+        border-top: 1px solid #ddd;
+    }
+
+    .chat-input input {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+    }
+
+    .button-in-container {
+        padding: 10px;
+        border: none;
+        background-color: #007bff;
+        color: white;
+        cursor: pointer;
+    }
+
+    .message {
+        margin: 10px 0;
+        padding: 10px 20px;
+        border-radius: 20px;
+        max-width: 70%;
+        word-wrap: break-word;
+        white-space: pre-wrap;
+    }
+
+    .message.user {
+        background-color: #007bff;
+        color: white;
+        align-self: flex-end;
+    }
+
+    .message.bot {
+        background-color: #eaeaea;
+        color: #333;
+        align-self: flex-start;
+    }
+
+    #default-chat-message {
+        white-space: normal;
+        margin: 0;
+        padding: 10px 20px;
+        border-radius: 20px;
+        max-width: 70%;
+        word-wrap: break-word;
+    }
+
+    .dots {
+        display: inline-block;
+        width: 20px;
+        height: 10px;
+        position: relative;
+    }
+
+    .dots::before,
+    .dots::after {
+        content: '';
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        background-color: #333;
+        border-radius: 50%;
+        position: absolute;
+        top: 0;
+    }
+
+    .dots::before {
+        left: 0;
+        animation: dots 1s infinite;
+    }
+
+    .dots::after {
+        right: 0;
+        animation: dots 1s infinite 0.5s;
+    }
+
+    @keyframes dots {
+
+        0%,
+        20% {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        50% {
+            transform: translateX(6px);
+            opacity: 0.5;
+        }
+
+        80%,
+        100% {
+            transform: translateX(12px);
+            opacity: 0;
+        }
+    }
+
+    .element {
+        display: flex;
+        flex-direction: column;
+        justify-content: left;
+        align-items: left;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        padding: 20px;
+        width: 100%;
+    }
+
+    .element-selection {
+        display: flex;
+        flex-direction: column;
+        justify-content: left;
+        align-items: left;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(226, 251, 1, 0.5);
+        padding: 20px;
+        width: 100%;
+    }
+
+    .instructions-button {
+        font-size: 16px;
+        padding: 10px 20px;
+        border-radius: 10px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    @media screen and (max-width: 600px) {
+        .instructions-button {
+            padding: 8px 16px;
+        }
+    }
+
+    .popup {
+        display: none;
+        position: fixed;
+        top: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 900px;
+        max-height: 90vh;
+        background-color: white;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+        z-index: 1100;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .popup-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+
+    .popup-content {
+        max-height: calc(90vh - 120px);
+        /* Adjust max-height to fit within the popup */
+        overflow-y: auto;
+    }
+
+    .close-button {
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    .overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+    }
+
+    .main-container .element {
+        align-self: start;
+    }
+
+    .main-container.with-chat .item1 {
+        align-self: stretch;
+    }
+
+    .pRrec {
+        margin-top: 0px;
+        margin-bottom: 3px;
+    }
+
+    .ulRec {
+        padding-left: 25px;
+        margin-bottom: 0px;
+    }
+
+    .general_error_msg {
+        color: #B64545;
+    }
+
+    .overlay-text {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background-color: rgba(255, 255, 255, 0.7);
+        padding: 5px;
+    }
+
+    .reminder-closing-button {
+        font-size: 16px;
+        padding: 10px 20px;
+        border-radius: 10px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+        width: 140px;
+    }
+
+    .columns-container-rec {
+        display: flex;
+        gap: 60px;
+    }
+
+    .columns-container-rec .column-rec {
+        flex: 1;
+        margin: 0;
+    }
+
+    .svg-wrapper-P1 {
+        display: block;
+    }
+
+    .svg-wrapper-P1 svg {
+        position: static !important;
+        /* cancels absolute/fixed position from svg file */
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+</style>
+<div class="main-container {% if group_assignment in [1, 3] %}with-chat{% else %}no-chat{% endif %}">
+    <div id="network-image" class="element item1 prevent-copy">
+        <p>
+            <strong>Full coffee network</strong> (unchanged):
+        </p>
+
+        <div style="position: relative;">
+            <div class="svg-wrapper-P1">
+                {% include "llms_decision_support/part1_problem_setting.svg" %}
+            </div>
+        </div>
+
+        {% if group_assignment == 3 %}
+        <div style="margin-top: auto; max-width: 500px;">
+            <p style="margin-bottom: 10px; font-size: 14px;"><strong>Submit</strong> your final selected decisions
+                by clicking 'Next'</p>
+            <button onclick="sendDecisions(event)" class="otree-btn-next btn btn-primary">
+                Next
+            </button>
+            <div id="error-message" class="general_error_msg" style="display: none;">
+                <br>
+                You need to activate at least one supplier and one roastery.
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if group_assignment in [1, 3] %}
+    <div class="item3" style="position: relative; width: 100%; height: 100%;">
+        <div class="chat-container" style="position: absolute; top: 0; bottom: 0; left: 0; right: 0;">
+            <div class="chat-window" id="chat-window">
+                <div class="message bot" id="default-chat-message">
+                    <p style="margin: 0 0 0 0;">Ask me anything. For example, I can: </p>
+                    <ul style="margin: 0 0; padding-left: 10px;">
+                        <li>provide further explanation</li>
+                        <li>evaluate an activation setting</li>
+                        <li>compare activation settings</li>
+                        <li>give you a recommendation</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="user-input" placeholder="Type your question here..." />
+                <button type="button" class="button-in-container" onclick="sendQuestion()">Send</button>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div id="decisions-selection"
+        class="element-selection {% if group_assignment in [1, 3] %}item4{% else %}item3{% endif %}">
+        <p>
+            Please <strong>select</strong> which suppliers and roasteries to <strong>activate</strong> (via clicking).
+        </p>
+        <div class="network" id="network">
+            <div id="suppliers" class="column"></div>
+            <div id="roasteries" class="column"></div>
+            <div id="customers" class="column"></div>
+            <svg id="svg">
+                <defs>
+                    <marker id="arrow" markerWidth="10" markerHeight="10" refX="3" refY="3" orient="auto"
+                        markerUnits="strokeWidth">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#5f6871" />
+                    </marker>
+                </defs>
+            </svg>
+        </div>
+        <p>
+        <div class="svg-wrapper-P1" width="400px">
+            {% include "llms_decision_support/legend_part1.svg" %}
+        </div>
+        </p>
+        {% if group_assignment in [2, 3] %}
+        <div
+            style="display: flex; flex-direction: row; align-items: center; width: 100%; margin-top: 15px; border-top: 1px solid #ddd; padding-top: 15px;">
+            <select id="evaluation-dropdown"
+                style="padding: 10px; border-radius: 10px; border: 1px solid #ccc; min-width: 140px;">
+                <option value="1">No defaults</option>
+                <option value="2">Supplier 1 defaults</option>
+                <option value="3">Roastery 1 defaults</option>
+                <option value="4">Both default</option>
+            </select>
+            <button type="button" id="evaluate-button"
+                style="padding: 10px; border: none; background-color: #007bff; color: white; cursor: pointer; border-radius: 10px; margin-left: 10px;"
+                onclick="evaluateDecisions()">Evaluate</button>
+        </div>
+        <div style="min-height: 40px; margin-top: 10px;">
+            <div id="evaluate-error-message" class="general_error_msg" style="display: none">
+                You need to activate at least one supplier and one roastery.
+            </div>
+            <div id="evaluate-result"></div>
+        </div>
+        {% endif %}
+    </div>
+
+
+</div>
+
+{% if group_assignment != 3 %}
+<div style="margin-top: 20px; max-width: 500px;">
+    <p style="margin-bottom: 10px; font-size: 14px;"><strong>Submit</strong> your final selected decisions
+        by clicking 'Next'</p>
+    <button onclick="sendDecisions(event)" class="otree-btn-next btn btn-primary">
+        Next
+    </button>
+    <div id="error-message" class="general_error_msg" style="display: none;">
+        <br>
+        You need to activate at least one supplier and one roastery.
+    </div>
+</div>
+{% endif %}
+
+{% if ENABLE_REMINDER_POPUP %}
+<div id="reminderOverlay" class="overlay"></div>
+
+<div id="reminderPopup" class="popup">
+    <div class="popup-header">
+        <h2 style="color: red;">&#9888; Reminder</h2>
+    </div>
+    <div class="popup-content">
+        <div class="card bg-light m-3">
+            <div class="card-body">
+                <h4>
+                    You will <strong>only</strong> go through <strong>1 round</strong>.
+                </h4>
+                <br>
+                <p>
+                    Your <strong>final payoff</strong> will be determined by your performance in Part 1
+                    or Part 2 of the experiment (50:50 chance).
+                </p>
+                <p>
+                    Part 2 will <strong>not be a duplicate of Part 1</strong>.
+                </p>
+                <br>
+                <p>
+                    <strong>Click</strong> 'I understand' to start with Part 1.
+                </p>
+                <br>
+                <button type="button" class="reminder-closing-button" onclick="closeReminderPopup()">I
+                    understand</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div id="instructionsOverlay" class="overlay" onclick="closeInstructionsPopup()"></div>
+
+<div id="instructionsPopup" class="popup prevent-copy">
+    <div class="popup-header">
+        <h2>Instructions</h2>
+        <button type="button" class="close-button" onclick="closeInstructionsPopup()">×</button>
+    </div>
+    <div class="popup-content">
+        <div class="card bg-light m-3">
+            <div class="card-body">
+                {{ include 'llms_decision_support/includable_templates/UQ1_instructions.html' }}
+                {{ include 'llms_decision_support/includable_templates/UQ2_instructions.html' }}
+                {{ include 'llms_decision_support/includable_templates/UQ3_instructions.html' }}
+                {{ include 'llms_decision_support/includable_templates/UQ4_instructions.html' }}
+                {{ include 'llms_decision_support/includable_templates/UQ5_instructions.html' }}
+                {{ include 'llms_decision_support/includable_templates/UQ6_instructions.html' }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="warningOverlay" class="overlay"></div>
+
+<div id="warningPopup" class="popup" style="max-width: 600px; border-top: 5px solid #ffc107;">
+    <div class="popup-header">
+        <h2 style="color: #856404; margin: 0; display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 24px;">&#9888;</span> Attention
+        </h2>
+    </div>
+    <div class="popup-content">
+        <div class="card bg-light m-3">
+            <div class="card-body">
+                <p style="font-size: 14px; line-height: 1.6; color: #333; margin-bottom: 20px;">
+                    It appears you went through this page <strong>very quickly</strong>.
+                </p>
+                <p>
+                    Please <strong>carefully consider your decisions</strong>, since this is a core part of the
+                    study.
+                </p>
+                <br>
+                <div style="display: flex; justify-content: space-between; gap: 15px; margin-top: 10px;">
+                    <button type="button" class="btn btn-danger" onclick="submitAnyway()"
+                        style="border-radius: 8px; padding: 10px 20px; font-size: 14px; cursor: pointer; flex: 1; background-color: #d9534f; border-color: #d9534f; color: white;">
+                        Submit anyway
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="closeWarningPopup()"
+                        style="border-radius: 8px; padding: 10px 20px; font-size: 14px; cursor: pointer; flex: 1; background-color: #007bff; border-color: #007bff; color: white;">
+                        Back to decision-making
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+    var groupAssignment = "{{ group_assignment|json }}";
+    var chatAccess = [1, 3].includes(parseInt(groupAssignment));
+    var enableReminderPopup = "{{ ENABLE_REMINDER_POPUP|json }}" === 'true';
+    var flagKeepPreviousEvaluations = "{{ FLAG_KEEP_PREVIOUS_EVALUATIONS|json }}" === 'true';
+
+    var lastEvaluatedDecisionsKey = "";
+    var accumulatedEvaluationResults = {};
+
+    var pageStartTime = null;
+    var forceSubmit = false;
+    var minPageTime = parseFloat("{{ MIN_TIME_P1_DECISION|json }}") || 15;
+
+    function startPageTimer() {
+        pageStartTime = Date.now();
+    }
+
+    const suppliers = ['supplier1', 'supplier2', 'supplier3'];
+    const roasteries = ['roastery1', 'roastery2'];
+    const customers = ['customer1', 'customer2', 'customer3'];
+
+    const validConnections = {
+        "supplier1": ['roastery1', 'roastery2'],
+        "supplier2": ['roastery1', 'roastery2'],
+        "supplier3": ['roastery1', 'roastery2'],
+        "roastery1": ['customer1', 'customer2', 'customer3'],
+        "roastery2": ['customer1', 'customer2', 'customer3']
+    };
+
+    function createNode(name, containerId) {
+        const container = document.getElementById(containerId);
+        const node = document.createElement('div');
+        node.className = 'node';
+        node.innerText = formatEntityName(name);
+        node.id = name;
+
+        const isSupplier = suppliers.includes(name);
+        const isCustomer = customers.includes(name);
+        if (!isCustomer) {
+            // Add event listener for click, passing true for suppliers and false for roasteries
+            node.addEventListener('click', () => {
+                toggleActivation(node, isSupplier);
+                updateNetwork();
+                logNodeClick(node, isSupplier);
+            });
+        }
+
+        container.appendChild(node);
+    }
+
+    function toggleActivation(node, isSupplier) {
+        if (isSupplier) {
+            // Suppliers only have two modes: activate or do not activate
+            if (node.classList.contains('active-supplier')) {
+                node.classList.remove('active-supplier');
+            } else {
+                node.classList.add('active-supplier');
+            }
+        } else {
+            // Roasteries have three modes
+            if (node.classList.contains('active-mode1')) {
+                node.classList.remove('active-mode1');
+                node.classList.add('active-mode2');
+            } else if (node.classList.contains('active-mode2')) {
+                node.classList.remove('active-mode2');
+            } else {
+                node.classList.add('active-mode1');
+            }
+        }
+    }
+
+    function logNodeClick(node, isSupplier) {
+        let status = "do not activate";
+        if (isSupplier) {
+            if (node.classList.contains('active-supplier')) {
+                status = "activate";
+            }
+        } else {
+            if (node.classList.contains('active-mode1')) {
+                status = "activate (low)";
+            } else if (node.classList.contains('active-mode2')) {
+                status = "activate (high)";
+            }
+        }
+
+        let click_dict = {
+            "information_type": "node_click",
+            "node_id": node.id,
+            "status": status,
+            "timestamp": new Date().toISOString()
+        };
+        liveSend(click_dict);
+    }
+
+    function updateNetwork() {
+        updateArrows();
+        updateCustomerColors();
+    }
+
+    function updateArrows() {
+        const svg = document.getElementById('svg');
+        svg.innerHTML = `<defs>
+                    <marker id="arrow" markerWidth="10" markerHeight="10" refX="3" refY="3"
+                            orient="auto" markerUnits="strokeWidth">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#5f6871" />
+                    </marker>
+                </defs>`;
+
+        const roasteryElements = roasteries.map(id => document.getElementById(id));
+        const customerElements = customers.map(id => document.getElementById(id));
+        const supplierElements = suppliers.map(id => document.getElementById(id)); // New supplier list
+
+        // Check if any supplier is activated
+        const anySupplierActivated = supplierElements.some(supplier => supplier.classList.contains('active-supplier'));
+
+        let hasActiveSupplier = false;
+
+        // Draw arrows from active suppliers to roasteries
+        supplierElements.forEach(supplier => {
+            if (supplier.classList.contains('active-supplier')) {
+                hasActiveSupplier = true;
+                roasteryElements.forEach(roastery => {
+                    drawArrow(supplier, roastery, 'right'); // Draw arrows from suppliers to roasteries
+                });
+            }
+        });
+
+        roasteryElements.forEach(roastery => {
+            // Only draw arrows if any supplier is activated
+            if (anySupplierActivated && (roastery.classList.contains('active-mode1') || roastery.classList.contains('active-mode2'))) {
+                customerElements.forEach(customer => {
+                    drawArrow(roastery, customer, 'right');
+                });
+            }
+        });
+    }
+
+    function drawArrow(fromElement, toElement, direction) {
+        if (!validConnections[fromElement.id] || !validConnections[fromElement.id].includes(toElement.id)) {
+            return;
+        }
+
+        const svg = document.getElementById('svg');
+        const network = document.getElementById('network');
+        const networkRect = network.getBoundingClientRect();
+        const fromRect = fromElement.getBoundingClientRect();
+        const toRect = toElement.getBoundingClientRect();
+        const fromX = fromRect.left - networkRect.left + (direction === 'right' ? fromRect.width : 0);
+        const fromY = fromRect.top - networkRect.top + fromRect.height / 2;
+        const toX = toRect.left - networkRect.left + (direction === 'right' ? -4 : toRect.width + 4);
+        const toY = toRect.top - networkRect.top + toRect.height / 2;
+
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', fromX);
+        line.setAttribute('y1', fromY);
+        line.setAttribute('x2', toX);
+        line.setAttribute('y2', toY);
+        svg.appendChild(line);
+    }
+
+    function updateCustomerColors() {
+        const activeRoasteries = roasteries.filter(id => {
+            const element = document.getElementById(id);
+            return element.classList.contains('active-mode1') || element.classList.contains('active-mode2');
+        });
+
+        const activeSuppliers = suppliers.filter(id => {
+            const element = document.getElementById(id);
+            return element.classList.contains('active-supplier');
+        });
+
+        // Only change customer color if at least one roastery and one supplier are active
+        if (activeRoasteries.length > 0 && activeSuppliers.length > 0) {
+            customers.forEach(customerId => {
+                const customerElement = document.getElementById(customerId);
+                const isConnected = activeRoasteries.some(roasteryId => validConnections[roasteryId].includes(customerId));
+                customerElement.classList.toggle('connected', isConnected);
+            });
+        } else {
+            // Reset customer color if no valid roastery-supplier connection
+            customers.forEach(customerId => {
+                const customerElement = document.getElementById(customerId);
+                customerElement.classList.remove('connected');
+            });
+        }
+    }
+
+    function sendQuestion() {
+        const userInput = document.getElementById('user-input');
+        const message = userInput.value.trim();
+        if (message) {
+            // const defaultMsg = document.getElementById('default-chat-message');
+            // if (defaultMsg) {
+            //     defaultMsg.remove();
+            // }
+            displayMessage(message, 'user');
+            userInput.value = '';
+            showDots();
+            let question_dict = {};
+            question_dict["information_type"] = "question";
+            question_dict["message"] = String(message);
+            outstandingQuestions++;
+            liveSend(question_dict);
+            startPolling();
+        }
+    }
+
+    function displayMessage(message, sender) {
+        const chatWindow = document.getElementById('chat-window');
+        const messageElement = document.createElement('div');
+        messageElement.classList.add('message', sender);
+        messageElement.innerText = message;
+        chatWindow.appendChild(messageElement);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    function showDots() {
+        const chatWindow = document.getElementById('chat-window');
+        const dotsElement = document.createElement('div');
+        dotsElement.classList.add('message', 'bot');
+        dotsElement.innerHTML = '<div class="dots"></div>';
+        dotsElement.id = 'dots';
+        chatWindow.appendChild(dotsElement);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    let pollInterval = null;
+    let outstandingQuestions = 0;
+
+    function startPolling() {
+        if (!pollInterval && outstandingQuestions > 0) {
+            pollInterval = setInterval(function () {
+                liveSend({ "information_type": "poll_answer" });
+            }, 1000); // Polling every second
+        }
+    }
+
+    function stopPolling() {
+        if (pollInterval) {
+            clearInterval(pollInterval);
+            pollInterval = null;
+        }
+    }
+
+    function liveRecv(data) {
+        if (typeof data === 'object' && data !== null) {
+            if (data.evaluation_result) {
+                const dotsEvalCon = document.getElementById('dots-eval-container');
+                if (dotsEvalCon) dotsEvalCon.remove();
+                const dotsEval = document.getElementById('dots-eval');
+                if (dotsEval) {
+                    let parent = dotsEval.parentElement;
+                    if (parent) parent.remove();
+                }
+
+                const scenarios = data.scenarios;
+                const selectedDefault = parseInt(data.selected_default); // We keep this for future adjustment
+
+                const resultDiv = document.getElementById('evaluate-result');
+                const dropdown = document.getElementById('evaluation-dropdown');
+                let selectedText = "";
+                const optionEl = dropdown.querySelector("option[value='" + selectedDefault + "']");
+                if (optionEl) selectedText = optionEl.text;
+
+                // scenarios is now like {"None": {"profit": 4800, "probability": 0.61}, "supplier1": ...}
+                const defaultMap = {
+                    1: "None",
+                    2: "supplier1",
+                    3: "roastery1",
+                    4: "supplier1, roastery1"
+                };
+                const defaultKey = defaultMap[selectedDefault];
+
+                if (flagKeepPreviousEvaluations) {
+                    let newEvalHTML = "";
+                    if (scenarios && scenarios[defaultKey]) {
+                        const profitData = scenarios[defaultKey];
+                        const prob = Math.round(profitData.probability * 100);
+                        const formattedProfit = profitData.profit.toLocaleString('en-US');
+                        newEvalHTML = `<span>Outcome for '${selectedText}': COF$ <b>$${formattedProfit}</b> (${prob}%)</span>`;
+                    } else {
+                        newEvalHTML = `<span>Outcome for '${selectedText}': COF$ <b>$0</b> (100%)</span>`;
+                    }
+                    accumulatedEvaluationResults[selectedDefault] = newEvalHTML;
+
+                    let allHTML = `<span>Your selections (activated nodes) would lead to these profit outcomes:</span><ul style="margin-top: 5px; padding-left: 20px; margin-bottom: 0px;">`;
+                    for (let val in accumulatedEvaluationResults) {
+                        allHTML += `<li style="margin-bottom: 2px;">${accumulatedEvaluationResults[val]}</li>`;
+                    }
+                    allHTML += `</ul>`;
+                    resultDiv.innerHTML = allHTML;
+                } else {
+                    if (!scenarios || Object.keys(scenarios).length === 0) {
+                        resultDiv.innerHTML = `<span>Your selections would lead to a profit outcome of COF$ <b>$0</b> (100%)</span>`;
+                        return;
+                    }
+
+                    if (scenarios[defaultKey]) {
+                        const profitData = scenarios[defaultKey];
+                        const prob = Math.round(profitData.probability * 100);
+                        const formattedProfit = profitData.profit.toLocaleString('en-US');
+                        resultDiv.innerHTML = `<span>Your selections (activated nodes and defaults) would lead to a profit outcome of: COF$ <b>$${formattedProfit}</b> (in ${prob}% of cases)</span>`;
+                    } else {
+                        resultDiv.innerHTML = `<span>Your selections would lead to a profit outcome of COF$ <b>$0</b> (100%)</span>`;
+                    }
+                }
+                return;
+            } else if (data.message_type === "processing") {
+                startPolling();
+                return;
+            } else if (data.answer) {
+                outstandingQuestions--;
+                if (outstandingQuestions <= 0) {
+                    outstandingQuestions = 0;
+                    stopPolling();
+                }
+
+                let answer = String(data.answer);
+
+                if (outstandingQuestions <= 0) {
+                    const dotsElement = document.getElementById('dots');
+                    if (dotsElement) {
+                        dotsElement.remove();
+                    }
+                }
+
+                displayMessage(answer, 'bot');
+                return;
+            }
+        }
+
+        let answer = String(data);
+        const dotsElement = document.getElementById('dots');
+        if (dotsElement) {
+            dotsElement.remove();
+        }
+        displayMessage(answer, 'bot');
+    }
+
+    function sendDecisions(event) {
+        const decisionData = {
+            information_type: "decisions",
+            supplierStates: {},
+            roasteryStates: {}
+        };
+
+        let isSupplierActive = false;
+        let isRoasteryActive = false;
+
+        suppliers.forEach(supplier => {
+            const element = document.getElementById(supplier);
+            decisionData.supplierStates[supplier] = element.classList.contains('active-supplier') ? 'activate' : "do not activate";
+            const isActive = element.classList.contains('active-supplier');
+            if (isActive) {
+                isSupplierActive = true;
+            }
+        });
+
+        roasteries.forEach(roastery => {
+            const element = document.getElementById(roastery);
+            let roasteryStatus;
+            if (element.classList.contains('active-mode2')) {
+                roasteryStatus = 'activate (high)';
+            } else if (element.classList.contains('active-mode1')) {
+                roasteryStatus = 'activate (low)';
+            } else {
+                roasteryStatus = "do not activate";
+            }
+            decisionData.roasteryStates[roastery] = roasteryStatus;
+            if (roasteryStatus !== "do not activate") {
+                isRoasteryActive = true;
+            }
+        });
+
+        if (isSupplierActive && isRoasteryActive) {
+            document.getElementById('error-message').style.display = 'none'; // Hide error if previously shown
+
+            // Check page time limits before submitting
+            if (!forceSubmit) {
+                if (!pageStartTime) {
+                    pageStartTime = Date.now();
+                }
+                const elapsedSeconds = (Date.now() - pageStartTime) / 1000;
+                if (elapsedSeconds < minPageTime) {
+                    if (event) {
+                        event.preventDefault();
+                    }
+                    // Show warning popup
+                    document.getElementById('warningPopup').style.display = 'block';
+                    document.getElementById('warningOverlay').style.display = 'block';
+                    return;
+                }
+            }
+
+            liveSend(decisionData);
+        } else {
+            document.getElementById('error-message').style.display = 'block'; // Show error message
+            if (event) {
+                event.preventDefault();
+            }
+
+            // Log invalid submission try
+            let log_dict = {
+                "information_type": "invalid_submission",
+                "timestamp": new Date().toISOString()
+            };
+            liveSend(log_dict);
+        }
+    }
+
+    function setElementHeight() {
+        // Adapt chat container height
+        if (chatAccess) {
+            // Select all elements to compare, excluding the chat container's parent
+            const element = document.getElementById('decisions-selection');
+            const chatContainerWrapper = document.querySelector('.chat-window');
+            let maxHeight = 0;
+
+            if (element !== chatContainerWrapper.parentElement) {  // Exclude the immediate parent of the chat container
+                chatContainerWrapper.style.height = element.offsetHeight + 'px';
+            };
+        }
+    }
+
+    // Call the function when the window is resized to adjust for changes
+    window.addEventListener('resize', () => {
+        setElementHeight();
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        setElementHeight();
+
+        // Enter key event listener
+        if (chatAccess) {
+            document.getElementById('user-input').addEventListener('keydown', function (event) {
+                if (event.keyCode == 13) {
+                    event.preventDefault();
+                    sendQuestion();
+                }
+            });
+        }
+        // Create network
+        suppliers.forEach(supplier => createNode(supplier, 'suppliers'));
+        roasteries.forEach(roastery => createNode(roastery, 'roasteries'));
+        customers.forEach(customer => createNode(customer, 'customers'));
+        updateNetwork();
+
+        // In the provided solution, color activated entities grey and not activated ones black
+        var listItems = document.querySelectorAll('#decisions-list li');
+
+        listItems.forEach(function (item) {
+            var value = item.getAttribute('data-value');
+            var span = item.querySelector('span');
+
+            if (value === "do not activate") {
+                span.style.color = '#BEBEBE';
+            } else {
+                span.style.color = 'black';
+            }
+        });
+
+        // Change the format from e.g. "supplier1" to "Supplier 1"
+        const decisionItems = document.querySelectorAll('.nodes-to-format');
+        decisionItems.forEach(item => {
+            const parts = item.textContent.split(': ');
+            const formattedName = formatEntityName(parts[0]);
+            item.textContent = `${formattedName}: ${parts[1]}`;
+        });
+
+        if (enableReminderPopup) {
+            document.getElementById('reminderPopup').style.display = 'block';
+            document.getElementById('reminderOverlay').style.display = 'block';
+        } else {
+            startPageTimer();
+        }
+
+        setElementHeight();
+
+        // Observe DOM changes for dynamic updates
+        const observer = new MutationObserver(mutations => {
+            mutations.forEach(() => setElementHeight());
+        });
+    });
+
+    function formatEntityName(name) {
+        // Capitalize the first letter and add a space before the number
+        return name.replace(/(\d+)/, ' $1').replace(/^./, str => str.toUpperCase());
+    }
+
+    function openInstructionsPopup() {
+        document.getElementById('instructionsPopup').style.display = 'block';
+        document.getElementById('instructionsOverlay').style.display = 'block';
+    }
+
+    function closeInstructionsPopup() {
+        document.getElementById('instructionsPopup').style.display = 'none';
+        document.getElementById('instructionsOverlay').style.display = 'none';
+    }
+
+    function closeReminderPopup() {
+        document.getElementById('reminderPopup').style.display = 'none';
+        document.getElementById('reminderOverlay').style.display = 'none';
+        startPageTimer();
+    }
+
+    function closeWarningPopup() {
+        document.getElementById('warningPopup').style.display = 'none';
+        document.getElementById('warningOverlay').style.display = 'none';
+    }
+
+    function submitAnyway() {
+        forceSubmit = true;
+        closeWarningPopup();
+        const nextBtn = document.querySelector('.otree-btn-next');
+        if (nextBtn) {
+            nextBtn.click();
+        }
+    }
+
+    function evaluateDecisions() {
+        // Check if there's an ongoing evaluation
+        if (document.getElementById('dots-eval')) return;
+
+        let isSupplierActive = false;
+        let isRoasteryActive = false;
+
+        suppliers.forEach(supplier => {
+            if (document.getElementById(supplier).classList.contains('active-supplier')) isSupplierActive = true;
+        });
+
+        roasteries.forEach(roastery => {
+            const elm = document.getElementById(roastery);
+            if (elm.classList.contains('active-mode1') || elm.classList.contains('active-mode2')) isRoasteryActive = true;
+        });
+
+        if (!(isSupplierActive && isRoasteryActive)) {
+            let errorDiv = document.getElementById('evaluate-error-message');
+            if (errorDiv) {
+                errorDiv.style.display = 'block';
+            }
+            // Log invalid evaluation try
+            let log_dict = {
+                "information_type": "invalid_evaluation",
+                "timestamp": new Date().toISOString()
+            };
+            liveSend(log_dict);
+            return;
+        } else {
+            let errorDiv = document.getElementById('evaluate-error-message');
+            if (errorDiv) {
+                errorDiv.style.display = 'none';
+            }
+        }
+
+        const dropdown = document.getElementById('evaluation-dropdown');
+        const selectedValue = dropdown.value;
+
+        // Start loading
+        let resultDiv = document.getElementById('evaluate-result');
+
+        let currentDecisionsKey = "";
+        suppliers.forEach(supplier => {
+            currentDecisionsKey += document.getElementById(supplier).className + ";";
+        });
+        roasteries.forEach(roastery => {
+            currentDecisionsKey += document.getElementById(roastery).className + ";";
+        });
+
+        if (flagKeepPreviousEvaluations) {
+            if (currentDecisionsKey !== lastEvaluatedDecisionsKey) {
+                lastEvaluatedDecisionsKey = currentDecisionsKey;
+                accumulatedEvaluationResults = {};
+                if (resultDiv) {
+                    resultDiv.innerHTML = '<div style="height: 39px; display: flex; align-items: center;"><div class="dots" id="dots-eval"></div></div>';
+                }
+            } else {
+                if (resultDiv) {
+                    const dotsDiv = document.createElement('div');
+                    dotsDiv.id = "dots-eval-container";
+                    dotsDiv.style.height = "39px";
+                    dotsDiv.style.display = "flex";
+                    dotsDiv.style.alignItems = "center";
+                    dotsDiv.innerHTML = '<div class="dots" id="dots-eval"></div>';
+                    resultDiv.appendChild(dotsDiv);
+                }
+            }
+        } else {
+            if (resultDiv) {
+                resultDiv.innerHTML = '<div style="height: 39px; display: flex; align-items: center;"><div class="dots" id="dots-eval"></div></div>';
+            }
+        }
+
+        const evaluationData = {
+            information_type: "evaluation",
+            supplierStates: {},
+            roasteryStates: {},
+            defaultScenario: selectedValue
+        };
+
+        // Gather selected suppliers
+        suppliers.forEach(supplier => {
+            const el = document.getElementById(supplier);
+            evaluationData.supplierStates[supplier] = el.classList.contains('active-supplier') ? 'activate' : "do not activate";
+        });
+
+        // Gather selected roasteries and their activation state
+        roasteries.forEach(roastery => {
+            const el = document.getElementById(roastery);
+            let roasteryStatus;
+            if (el.classList.contains('active-mode2')) {
+                roasteryStatus = 'activate (high)';
+            } else if (el.classList.contains('active-mode1')) {
+                roasteryStatus = 'activate (low)';
+            } else {
+                roasteryStatus = "do not activate";
+            }
+            evaluationData.roasteryStates[roastery] = roasteryStatus;
+        });
+
+        liveSend(evaluationData);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const userInput = document.getElementById('user-input');
+        if (userInput) {
+            userInput.addEventListener('keypress', function (event) {
+                if (event.key === 'Enter') {
+                    event.preventDefault(); // Prevent default action like form submission
+                    sendQuestion();
+                }
+            });
+        }
+    });
+
+</script>
+{{ endblock }}

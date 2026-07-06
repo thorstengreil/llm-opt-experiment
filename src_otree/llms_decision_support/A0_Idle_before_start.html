@@ -1,0 +1,155 @@
+{{ extends "llms_decision_support/Page.html" }}
+{{ block title }}
+
+{{ endblock }}
+
+{{ block content }}
+<style>
+    body {
+        background-color: #f4f4f4;
+    }
+
+    p {
+        text-align: justify;
+    }
+
+    .fs-container {
+        margin-top: 20px;
+        padding: 15px;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+
+    .action-btns {
+        margin-top: 15px;
+    }
+
+    .action-btns .btn {
+        margin-right: 10px;
+    }
+
+    .highlight-box {
+        background: #f1f5f9;
+        padding: 15px 20px;
+        border-radius: 12px;
+        border-left: 5px solid #3b82f6;
+        margin: 15px 0;
+        box-sizing: border-box;
+    }
+
+    .main-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        width: 100%;
+    }
+
+    .element {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        padding: 20px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+</style>
+
+{{ if C.EXPERIMENT_MODE == "online" }}
+
+<div class="main-container">
+    <div class="element">
+        <p>
+            <strong>Important hardware requirements:</strong><br>
+            This experiment is designed <strong>ONLY for laptops or desktop computers</strong> (i.e., a screen, physical
+            keyboard, and mouse/trackpad are needed). It is <strong>NOT</strong> designed for smartphones or tablets.
+            Please switch devices now if you are currently using a smartphone or tablet.
+        </p>
+
+        <p>
+            <strong>Please</strong>:
+        </p>
+        <ul>
+            <li style="color: red;">Do <strong>not use any external resources</strong> during the experiment (incl.
+                phone, second browser window, calculator, etc.)
+            </li>
+            <li>Use one of these <strong>browsers</strong> to complete the experiment: Google Chrome, Mozilla Firefox,
+                Microsoft Edge or Apple Safari.
+            </li>
+        </ul>
+
+        <div class="highlight-box" style="width: 100%; margin-top: 15px; margin-bottom: 0;">
+            <p style="margin-bottom: 0;">
+                <strong>Notice:</strong> You will be required to enable <strong>full-screen mode</strong> on a later
+                page.
+                If you are unsure how to activate it in your browser, please check now (make sure the URL/tool bar is
+                hidden from view): use <strong>F11</strong> (or Fn + F11)
+                on Windows or <strong>Cmd+Ctrl+F</strong> on Mac, then (to hide URL/tool bar): Chrome/Edge
+                (Cmd+Shift+F), Firefox (View menu > Uncheck "Always show Toolbar..."), Safari (View menu > "Hide
+                Toolbars"). Feel free to enable it now, already.
+            </p>
+        </div>
+    </div>
+
+    <div id="next-container" style="margin-top: 10px;">
+        <p>
+            Click 'Next' to start
+        </p>
+        <input type="hidden" name="geoip_info" id="geoip_info" value="pending">
+        {{ next_button }}
+    </div>
+</div>
+
+{{ else }}
+
+<div class="main-container">
+    <div class="element">
+        <p><strong>Please</strong>:</p>
+        <ul style="margin-bottom: 0;">
+            <li>Put your stuff away (incl. phone)</li>
+            <li>Raise your hand if you have a question</li>
+            <li>Remain seated until everyone has finished<br>
+                (if not instructed otherwise, e.g., because the experiment terminated early for you; see details on
+                following
+                pages)</li>
+        </ul>
+    </div>
+
+    <div style="margin-top: 10px;">
+        <p>
+            Click 'Next' to start
+        </p>
+        {{ next_button }}
+    </div>
+</div>
+
+<input type="hidden" name="geoip_info" id="geoip_info" value="pending_in_person">
+
+{{ endif }}
+
+<script>
+    // GeoIP collection for all participants
+    document.addEventListener("DOMContentLoaded", function () {
+        const geoipInput = document.getElementById("geoip_info");
+        if (geoipInput) {
+            fetch('https://ipapi.co/json/')
+                .then(response => {
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    return response.json();
+                })
+                .then(data => {
+                    geoipInput.value = data.country_name || "Unknown";
+                })
+                .catch(error => {
+                    console.error('GeoIP fetch failed:', error);
+                    geoipInput.value = "NaN";
+                });
+        }
+    });
+</script>
+
+{{ endblock }}

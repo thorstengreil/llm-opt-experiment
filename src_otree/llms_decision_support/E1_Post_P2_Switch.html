@@ -1,0 +1,202 @@
+{{ extends "llms_decision_support/Page.html" }}
+{{ block title }}
+Post-decision questions
+{{ endblock }}
+
+{{ block content }}
+<div class="prevent-copy">
+    <style>
+        body {
+            background-color: #f4f4f4;
+        }
+
+        p {
+            text-align: justify;
+        }
+
+        .do-not-show {
+            display: none;
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .element {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            width: 100%;
+        }
+
+        .bottom-align {
+            vertical-align: bottom;
+        }
+
+        .top-align {
+            vertical-align: top;
+        }
+
+        .column-padding {
+            padding: 1px 10px;
+        }
+
+        .intermittent-border {
+            position: relative;
+        }
+
+        .intermittent-border::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: calc(100% - 7px);
+            height: 1px;
+            background-color: black;
+        }
+
+        .svg-wrapper {
+            display: grid;
+            justify-items: center;
+            /* horizontal */
+        }
+
+        .svg-wrapper svg {
+            position: static !important;
+            /* cancels absolute/fixed position from svg file */
+            display: block;
+            width: 150px;
+            height: auto;
+        }
+
+        .svg-wrapper-legend {
+            display: grid;
+            justify-items: center;
+            /* horizontal */
+        }
+
+        .svg-wrapper-legend svg {
+            position: static !important;
+            /* cancels absolute/fixed position from svg file */
+            display: block;
+            width: 500px;
+            height: auto;
+        }
+
+        .comparison-container {
+            display: flex;
+            gap: 20px;
+            width: 50%;
+            margin-top: 1px;
+        }
+
+        .comparison-card {
+            flex: 1;
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .comparison-card h4 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            width: 100%;
+            text-align: left;
+            margin-top: 0;
+        }
+
+        .instruction-text {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            color: #444;
+            line-height: 1.6;
+            border-left: 4px solid #3498db;
+            padding-left: 1rem;
+        }
+
+        .form-element {
+            margin-top: 20px;
+        }
+    </style>
+
+    <div class="main-container">
+        <div class="element">
+            <p>
+                Here are again <strong>your decisions for Part 1 and Part 2</strong>:
+            </p>
+
+            <div class="comparison-container">
+                <div class="comparison-card">
+                    <h4>Part 1 Decision</h4>
+                    <div style="display: flex; width: 100%; gap: 10px;">
+                        <div style="flex: 1;">
+                            <strong>Scenarios and probabilities</strong>
+                            <ul style="padding-left: 20px; margin-top: 10px;">
+                                {% for key, value in p1_scenarios_and_probs.items %}
+                                <li>{{ key }}: {{ value }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                            <strong>Underlying decisions</strong>
+                            <div class="svg-wrapper" style="margin-top: 12px;">
+                                {% include p1_image_path %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-card">
+                    <h4>Part 2 Decision</h4>
+                    <div style="display: flex; width: 100%; gap: 10px;">
+                        <div style="flex: 1;">
+                            <strong>Scenarios and probabilities</strong>
+                            <ul style="padding-left: 20px; margin-top: 10px;">
+                                {% for key, value in p2_scenarios_and_probs.items %}
+                                <li>{{ key }}: {{ value }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                            <strong>Underlying decisions</strong>
+                            <div class="svg-wrapper" style="margin-top: 12px;">
+                                {% include p2_image_path %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <br>
+            <div class="svg-wrapper-legend">
+                {% include "llms_decision_support/legend_part2.svg" %}
+            </div>
+        </div>
+
+        <div class="element form-element">
+            <div class="instruction-text">
+                {{ formfield "change_p1_decision" }}
+            </div>
+        </div>
+        <p>
+            Please click on the <strong>'Next' button</strong> to continue towards your outcome for <strong>Part
+                1</strong>
+            (not influenced by your choice on this page).
+        </p>
+        {{ next_button }}
+    </div>
+    {{ endblock }}

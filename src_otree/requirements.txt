@@ -1,0 +1,15 @@
+# oTree-may-not-overwrite-this-file
+otree==6.0.10
+psycopg2_binary>=2.9.11
+sentry-sdk>=0.7.9
+gurobipy==13.0.1
+numpy==1.26.4
+openai==1.54.4
+OptiGuide==0.0.3
+pyautogen==0.3.2
+jsonschema==4.23.0
+async-timeout==5.0.1
+dropbox==12.0.2
+httpcore==1.0.6
+httpx==0.27.2
+websockets==10.1

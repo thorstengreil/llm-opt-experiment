@@ -1,0 +1,70 @@
+<style>
+    body {
+        background-color: #f4f4f4;
+    }
+
+    p {
+        text-align: justify;
+        margin-top: 0px;
+        margin-bottom: 5px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th,
+    td {
+        padding: 5px;
+        vertical-align: top;
+    }
+
+    th {
+        background-color: #f2f2f2;
+    }
+</style>
+<h3>
+    Compensation details
+</h3>
+
+<p>
+    If you <strong>successfully complete</strong> the experiment, your compensation consists of <strong>two
+        parts</strong>.
+</p>
+<table>
+    <tr>
+        <td>(A)</td>
+        <td>
+            <p>
+                You will receive a <strong>base compensation</strong> of {{ CURRENCY }} {{ BASE_PAYOFF }}.
+            </p>
+        </td>
+    </tr>
+    <tr>
+        <td>(B)</td>
+        <td>
+            <p>
+                You will additionally be paid based on your <strong>decisions and an element of chance</strong>.
+                You can receive a maximum additional payoff of {{ CURRENCY }} {{ MAX_DECISIONS_PAYOFF }}
+                (i.e., a total maximum payoff of {{ CURRENCY }} {{ TOTAL_MAX_PAYOFF }} incl. base payoff).
+                More details on the payoff based on your decisions will be explained on the following pages.
+            </p>
+        </td>
+    </tr>
+</table>
+<p>
+    To ensure your understanding of the experiment, there are <strong>{{ NR_OF_UQ_PAGES }} pages of understanding
+        questions</strong>.
+</p>
+
+<p>
+    If you <strong>fail to answer</strong> the questions on any page correctly within {{ MAX_UQ_TRIES }} tries,
+    you will <span style="color: red;"><strong>not be allowed to continue the experiment</strong></span>.
+    In this case, your total payoff will only be {{ CURRENCY }} {{ UQ_PAYOFF_FOR_FAILURE_PER_PAGE }} times your number
+    of
+    successfully completed quiz pages.
+<p>
+    Here are the first understanding questions (this is <strong>not a test round</strong>):
+</p>
+<br>

@@ -1,0 +1,22 @@
+{{ extends "llms_decision_support/Page.html" }}
+{{ block title }}
+TEST MODE: Choose group you want to test
+{{ endblock }}
+
+{{ block content }}
+<style>
+    body {
+        background-color: #f4f4f4;
+    }
+
+    p {
+        text-align: justify;
+    }
+</style>
+<p>
+    {{ formfields }}
+</p>
+
+{{ next_button }}
+
+{{ endblock }}

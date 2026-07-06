@@ -1,0 +1,80 @@
+<style>
+    body {
+        background-color: #f4f4f4;
+    }
+
+    p {
+        text-align: justify;
+    }
+</style>
+<h3>
+    Part 1: Decision Support
+</h3>
+
+<!-- <p>
+    As decision support, you will be provided with a <strong>possible activation setting</strong> for the network which <strong>maximizes 
+    the average profit</strong> over many disruption scenarios, considering the disruption probabilities.
+    However, this activation setting may carry more risk due to its exposure to potential disruptions, than other activation settings.
+    Consider this <strong>example</strong>: if you receive $50 with a <i>50%</i> chance and $152 with the remaining <i>50%</i>, this may be considered riskier
+    than receiving $99 at <i>50%</i> and $101 at <i>50%</i>.
+    On average both give you similar profits, $101 and $100, respectively.
+    While the first profit is slightly higher, it may also be described as riskier.
+</p> -->
+
+{% if player.group_assignment == 0 %}
+<p>
+    During the decision task in Part 1, you will have access to the <strong>network picture</strong> already known to
+    you and the <strong>instructions of the experiment</strong> to review again.
+    Feel free to use the provided information and your understanding of the instructions to guide your decisions as best
+    as possible.
+</p>
+{% endif %}
+
+{% if player.group_assignment == 1 or player.group_assignment == 3 and player.chat_instructions_first %}
+<p>
+    Furthermore, you have access to a <strong>chat-based decision support system</strong>.
+    You can ask as many questions as you like.
+    Assume that the chat-based system knows the same as you, i.e. the problem setting and your
+    decision task.
+    Note that the system has no ability to foresee the future.
+</p>
+
+<p>
+    The quality of your answer depends on the questions you ask.
+    Use precise and comprehensive wording.
+    If the system cannot answer, it will inform you.
+    You can then rephrase and ask again.
+    Answers may take 5-15 seconds, but in rare cases longer.
+    Please be patient and <strong>do not reload the page</strong>.
+</p>
+{% endif %}
+
+{% if player.group_assignment in [2, 3] %}
+<p>
+    Additionally, you have access to an interactive dashboard. The dashboard helps you to <strong>evaluate the
+        profitability of your selected activation setting</strong>
+    under different disruption scenarios.
+    You can select a scenario (e.g., 'No defaults', 'Supplier 1 defaults') and click 'Evaluate' to see the expected
+    profit and its probability for your currently selected activation setting in that scenario.
+    This helps you understand the possible outcomes for your decisions.
+</p>
+{% endif %}
+
+{% if player.group_assignment == 3 and not player.chat_instructions_first %}
+<p>
+    Furthermore, you have access to a <strong>chat-based decision support system</strong>.
+    You can ask as many questions as you like.
+    Assume that the chat-based system knows the same as you, i.e. the problem setting and your
+    decision task.
+    Note that the system has no ability to foresee the future.
+</p>
+
+<p>
+    The quality of your answer depends on the questions you ask.
+    Use precise and comprehensive wording.
+    If the system cannot answer, it will inform you.
+    You can then rephrase and ask again.
+    Answers may take 5-15 seconds, but in rare cases longer.
+    Please be patient and <strong>do not reload the page</strong>.
+</p>
+{% endif %}

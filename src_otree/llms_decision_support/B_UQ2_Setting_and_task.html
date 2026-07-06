@@ -1,0 +1,85 @@
+{{ extends "llms_decision_support/Page.html" }}
+{{ block title }}
+Understanding Questions (2/{{ NR_OF_UQ_PAGES }})
+{{ endblock }}
+
+{{ block content }}
+<div class="prevent-copy">
+    <style>
+        body {
+            background-color: #f4f4f4;
+        }
+
+        .layout-container {
+            display: flex;
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        .instructions-col {
+            flex: 0 0 62.5%;
+            box-sizing: border-box;
+            border-right: 1px solid #d3d3d3;
+            padding-right: 25px;
+        }
+
+        .questions-col {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .questions-col select {
+            max-width: 100%;
+        }
+
+        .general_error_msg {
+            color: #B64545;
+        }
+
+        .uq_sucess_msg {
+            color: #02960eaf;
+        }
+    </style>
+    {% if form.errors %}
+    <div class="general_error_msg">
+        You have {{ player.uq2_tries_left }} more tries left to submit all answers correctly.
+    </div>
+    {% endif %}
+    {% if player.uq1_tries_left == MAX_UQ_TRIES_EX_POST and player.uq2_tries_left == MAX_UQ_TRIES %}
+    {% endif %}
+    <br>
+
+    <h3>
+        Setting and Task
+    </h3>
+
+    <div class="layout-container">
+        <div class="instructions-col">
+            <style>
+                .instructions-col h3 {
+                    display: none;
+                }
+            </style>
+            {{ include 'llms_decision_support/includable_templates/UQ2_instructions.html' }}
+        </div>
+
+        <div class="questions-col">
+            {{ formfields }}
+        </div>
+    </div>
+
+    <br>
+
+    {{ next_button }}
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+</div>
+{{ endblock }}
